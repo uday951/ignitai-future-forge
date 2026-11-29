@@ -46,7 +46,7 @@ export function constructMetadata({
   modifiedTime,
   authors
 }: SEOProps): Metadata {
-  const url = `${company.url}${path === "/" ? "" : path}`;
+  const url = `${company.url}${path === "/" ? "/" : `${path}/`}`; // trailing slash: static export serves folders
   const formattedTitle = formatSeoTitle(title);
   const formattedDesc = formatSeoDescription(description);
 

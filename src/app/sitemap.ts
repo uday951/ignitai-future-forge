@@ -18,67 +18,67 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/services`,
+      url: `${baseUrl}/services/`,
       lastModified: SITE_UPDATED,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/projects`,
+      url: `${baseUrl}/projects/`,
       lastModified: SITE_UPDATED,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/process`,
+      url: `${baseUrl}/process/`,
       lastModified: SITE_UPDATED,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/how-we-built-this-site`,
+      url: `${baseUrl}/how-we-built-this-site/`,
       lastModified: SITE_UPDATED,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/about`,
+      url: `${baseUrl}/about/`,
       lastModified: SITE_UPDATED,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/blog`,
+      url: `${baseUrl}/blog/`,
       lastModified: SITE_UPDATED,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/contact`,
+      url: `${baseUrl}/contact/`,
       lastModified: SITE_UPDATED,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/privacy`,
+      url: `${baseUrl}/privacy/`,
       lastModified: SITE_UPDATED,
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
-      url: `${baseUrl}/careers`,
+      url: `${baseUrl}/careers/`,
       lastModified: SITE_UPDATED,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
-      url: `${baseUrl}/cookies`,
+      url: `${baseUrl}/cookies/`,
       lastModified: SITE_UPDATED,
       changeFrequency: "yearly",
       priority: 0.2,
     },
     {
-      url: `${baseUrl}/terms`,
+      url: `${baseUrl}/terms/`,
       lastModified: SITE_UPDATED,
       changeFrequency: "yearly",
       priority: 0.3,
@@ -87,7 +87,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 2. Individual Service Pages
   const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => ({
-    url: `${baseUrl}/services/${service.slug}`,
+    url: `${baseUrl}/services/${service.slug}/`,
     lastModified: SITE_UPDATED,
     changeFrequency: "weekly",
     priority: 0.85,
@@ -95,7 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 3. Individual Case Study Pages
   const workRoutes: MetadataRoute.Sitemap = projects.map((work) => ({
-    url: `${baseUrl}/projects/${work.slug}`,
+    url: `${baseUrl}/projects/${work.slug}/`,
     lastModified: SITE_UPDATED,
     changeFrequency: "monthly",
     priority: 0.85,
@@ -103,7 +103,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 4. Individual Blog Posts
   const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
+    url: `${baseUrl}/blog/${post.slug}/`,
     lastModified: new Date(post.publishedAt),
     changeFrequency: "monthly",
     priority: 0.75,

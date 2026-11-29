@@ -37,3 +37,4 @@ next-env.d.ts
 
 # original scene artwork for the retired forest design (kept locally, not deployed)
 /design-source/
+/dist/

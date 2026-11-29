@@ -15,11 +15,7 @@ export const metadata: Metadata = constructMetadata({
   path: "/contact",
 });
 
-export default function ContactPage({
-  searchParams,
-}: {
-  searchParams: { service?: string; sent?: string; error?: string };
-}) {
+export default function ContactPage() {
   const tel = company.contact.phone.replace(/\s/g, "");
   const channels = [
     { icon: Mail, label: "Email", text: company.contact.email, href: `mailto:${company.contact.email}` },
@@ -46,37 +42,8 @@ export default function ContactPage({
       <section aria-label="Project brief" className="pb-16 md:pb-24">
         <div className="wrap max-w-[46rem]">
           <div className="rounded-frame border border-line bg-white p-6 shadow-lift sm:p-10">
-            {searchParams.sent ? (
-              <div role="status" className="text-center">
-                <span className="relative mx-auto block h-4 w-4" aria-hidden="true">
-                  <span className="spark-ring" />
-                  <span className="spark-core" />
-                </span>
-                <h2 className="t-h2 mt-6">Thank you. Your message is with us.</h2>
-                <p className="t-lead mt-4">We reply by email within one working day. If it is urgent, call or message us on WhatsApp.</p>
-              </div>
-            ) : (
-              <>
-                {searchParams.error && (
-                  <div role="alert" className="mb-8 rounded-card border-l-2 border-danger bg-paper-2 p-4 text-[0.9375rem]">
-                    <p className="font-semibold text-danger">
-                      {searchParams.error === "400"
-                        ? "Some details were missing. Please add your name, a way to reach you and a short description."
-                        : "We could not send your message just now."}
-                    </p>
-                    <p className="mt-1 text-muted">
-                      Try again below, or email{" "}
-                      <a className="link" href={`mailto:${company.contact.email}`}>
-                        {company.contact.email}
-                      </a>
-                      .
-                    </p>
-                  </div>
-                )}
-                <h2 className="t-h3 mb-8 text-center">Tell us about your project</h2>
-                <ContactForm initialService={searchParams.service} />
-              </>
-            )}
+            <h2 className="t-h3 mb-8 text-center">Tell us about your project</h2>
+            <ContactForm />
           </div>
         </div>
       </section>

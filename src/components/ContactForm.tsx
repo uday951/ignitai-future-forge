@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { BRIEF_KEY } from "@/lib/brief";
+import { deliverBrief, type DeliveryResult } from "@/lib/deliver";
 import Link from "next/link";
 import { company } from "@/data/company";
 import { services } from "@/data/services";
@@ -39,12 +40,16 @@ export function ContactForm({ initialService }: { initialService?: string }) {
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [via, setVia] = useState<DeliveryResult>("sent");
   const [serverError, setServerError] = useState("");
 
   const formRef = useRef<HTMLFormElement>(null);
 
-  // A plan sent from a service page waits in sessionStorage.
+  // A plan sent from a service page waits in sessionStorage; ?service= preselects a service.
   useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("service");
+    const match = SERVICE_OPTIONS.find((s) => s.slug === fromUrl);
+    if (match) setService(match.label);
     try {
       const brief = sessionStorage.getItem(BRIEF_KEY);
       if (brief) {
@@ -74,16 +79,11 @@ export function ContactForm({ initialService }: { initialService?: string }) {
       return;
     }
 
+    if (honeypot) return;
     setStatus("sending");
     setServerError("");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, service, budget, honeypot }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.error || "We could not send your brief.");
+      setVia(await deliverBrief({ ...values, service, budget }));
       setStatus("sent");
       requestAnimationFrame(() => doneRef.current?.focus());
     } catch (err) {
@@ -96,17 +96,25 @@ export function ContactForm({ initialService }: { initialService?: string }) {
     return (
       <div className="border-t-2 border-ink pt-8">
         <h2 ref={doneRef} tabIndex={-1} className="t-h2 outline-none">
-          Thank you, {values.name.trim().split(" ")[0]}. Your message is with us.
+          {via === "whatsapp"
+            ? `Almost there, ${values.name.trim().split(" ")[0]}. Press send in WhatsApp.`
+            : `Thank you, ${values.name.trim().split(" ")[0]}. Your message is with us.`}
         </h2>
         <p className="t-lead mt-4 max-w-prose">
-          We will reply to <strong className="font-semibold text-ink">{values.email}</strong> within one working day.
-          If it is urgent, message us on WhatsApp.
+          {via === "whatsapp" ? (
+            <>WhatsApp opened with your brief already written. If it did not open, email us at {company.contact.email}.</>
+          ) : (
+            <>
+              We will reply to <strong className="font-semibold text-ink">{values.email}</strong> within one working day.
+              If it is urgent, message us on WhatsApp.
+            </>
+          )}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href={company.contact.whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
             Open WhatsApp
           </a>
-          <Link href="/work" className="btn btn-secondary">
+          <Link href="/projects" className="btn btn-secondary">
             Look at our work
           </Link>
         </div>
@@ -117,8 +125,8 @@ export function ContactForm({ initialService }: { initialService?: string }) {
   const describe = (f: Field) => (errors[f] ? `${f}-error` : undefined);
 
   return (
-    // method/action give a working POST before hydration or without JavaScript, and keep details out of the URL.
-    <form ref={formRef} method="post" action="/api/contact" onSubmit={onSubmit} noValidate className="space-y-8" aria-describedby="form-note">
+    // Without JavaScript the form falls back to the visitor's email app.
+    <form ref={formRef} method="post" action={`mailto:${company.contact.email}`} encType="text/plain" onSubmit={onSubmit} noValidate className="space-y-8" aria-describedby="form-note">
       <p id="form-note" className="text-sm text-ink-3">
         Fields marked required must be filled in. Everything else is optional.
       </p>

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { company } from "@/data/company";
+import { deliverBrief, type DeliveryResult } from "@/lib/deliver";
 
 type Field = "name" | "contact" | "message";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -27,6 +28,7 @@ export function IgniteForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [serverError, setServerError] = useState("");
   const [burst, setBurst] = useState(false);
+  const [via, setVia] = useState<DeliveryResult>("sent");
   const formRef = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLParagraphElement>(null);
 
@@ -55,16 +57,11 @@ export function IgniteForm() {
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
+    if ((formRef.current?.elements.namedItem("company_website") as HTMLInputElement)?.value) return;
     setStatus("sending");
     setServerError("");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...v, service: "Homepage brief", honeypot: (formRef.current?.elements.namedItem("company_website") as HTMLInputElement)?.value }),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.error || "We could not send your message.");
+      setVia(await deliverBrief({ ...v, service: "Homepage brief" }));
       setBurst(true);
       window.setTimeout(() => {
         setStatus("sent");
@@ -84,9 +81,13 @@ export function IgniteForm() {
           <span className="spark-core" />
         </span>
         <p ref={doneRef} tabIndex={-1} className="t-h3 mt-6 outline-none">
-          Got it. We&apos;ll reply soon.
+          {via === "whatsapp" ? "Almost there. Press send in WhatsApp." : "Got it. We'll reply soon."}
         </p>
-        <p className="t-small mt-3">We reply {company.contact.supportHours.replace("Monday to Saturday", "Monday to Saturday,")}.</p>
+        <p className="t-small mt-3">
+          {via === "whatsapp"
+            ? `WhatsApp opened with your brief already written. If it did not open, email us at ${company.contact.email}.`
+            : `We reply ${company.contact.supportHours.replace("Monday to Saturday", "Monday to Saturday,")}.`}
+        </p>
       </div>
     );
   }
@@ -112,8 +113,9 @@ export function IgniteForm() {
   return (
     <form
       ref={formRef}
-      action="/api/contact"
+      action={`mailto:${company.contact.email}`}
       method="post"
+      encType="text/plain"
       noValidate
       onSubmit={onSubmit}
       className="rounded-frame border border-line bg-white p-6 shadow-lift md:p-10"

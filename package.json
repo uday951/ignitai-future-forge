@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "next build && node scripts/export-to-dist.mjs",
+    "start": "npx serve dist",
     "lint": "next lint"
   },
   "dependencies": {
