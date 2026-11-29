@@ -10,7 +10,7 @@ import { growthStages } from "@/data/process";
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = constructMetadata({
-  title: "About Ignivance | Technology & Digital Solutions, Hyderabad",
+  title: "About Ignivance | Web Development Team in Hyderabad",
   description:
     "Ignivance is a technology and digital business solutions company in Hyderabad, founded in 2024. Our story, mission, values, approach and team.",
   path: "/about",

@@ -7,7 +7,7 @@ import { constructMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = constructMetadata({
   title: "Cookie Policy | Ignivance",
-  description: "How the Ignivance website uses cookies and similar technologies.",
+  description: "How the Ignivance website uses cookies and similar technologies, which ones we set, why, and how you can control or turn them off in your browser.",
   path: "/cookies",
 });
 

@@ -9,9 +9,9 @@ import { company } from "@/data/company";
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Contact Ignivance | Start Your Project",
+  title: "Contact Ignivance | Web Developers in Hyderabad",
   description:
-    "Tell Ignivance about your idea. Send a project brief, or call, WhatsApp or email our team in Hyderabad. We reply within one working day.",
+    "Tell Ignivance about your idea. Send a project brief, or call, WhatsApp or email our Hyderabad web development team. We reply within one working day.",
   path: "/contact",
 });
 
@@ -21,7 +21,7 @@ export default function ContactPage() {
     { icon: Mail, label: "Email", text: company.contact.email, href: `mailto:${company.contact.email}` },
     { icon: Phone, label: "Phone", text: company.contact.phone, href: `tel:${tel}` },
     { icon: MessageCircle, label: "WhatsApp", text: "Start a chat", href: company.contact.whatsappUrl, external: true },
-    { icon: MapPin, label: "Office", text: company.location.address },
+    { icon: MapPin, label: "Where we work", text: "Remote, based in Hyderabad. We meet by video or at your office." },
   ];
 
   return (

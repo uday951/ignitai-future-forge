@@ -8,7 +8,7 @@ export const company = {
   philosophy: "Great things grow from great ideas.",
   headline: "We turn bold ideas into extraordinary digital experiences.",
   subheadline: "Websites, software, applications and intelligent solutions that help businesses grow.",
-  positioning: "Ignivance is a technology and digital business solutions company in Hyderabad. We help businesses establish, transform and grow through websites, software, applications and intelligent systems.",
+  positioning: "Ignivance is a web development and digital solutions company in Hyderabad, India. We help businesses establish, transform and grow through websites, software, applications and intelligent systems.",
   supporting: "From websites and applications to intelligent business systems, we build digital solutions that help businesses move forward.",
   establishedYear: 2024,
   /** Shown in the About section. null = hidden on the live site until supplied. */
@@ -23,11 +23,9 @@ export const company = {
     city: "Hyderabad",
     state: "Telangana",
     country: "India",
-    address: "Hitech City, Madhapur, Hyderabad, Telangana 500081, India",
-    geo: {
-      latitude: 17.4483,
-      longitude: 78.3915
-    }
+    /* Remote team for now: no street address is published anywhere (site, schema, Google profile). */
+    address: "Remote team, based in Hyderabad, Telangana, India",
+    workMode: "We work remotely and meet clients by video call, or in person anywhere in Hyderabad."
   },
   contact: {
     email: "ignivance@zohomail.in",
@@ -41,7 +39,8 @@ export const company = {
     linkedin: "https://www.linkedin.com/in/udaykiran-koshika-a51142283/",
     instagram: "https://www.instagram.com/udaytechx/",
     github: "https://github.com/uday951",
-    googleBusiness: "https://maps.google.com/?q=Ignivance+Technology+Hyderabad"
+    /* Add the Google Business Profile share link here once the profile is verified. */
+    googleBusiness: null as string | null
   },
   /*
    * UNVERIFIED: the stats and proof points below were not supplied with evidence.

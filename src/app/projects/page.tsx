@@ -9,7 +9,7 @@ import { PROJECT_CATEGORIES, projects } from "@/data/projects";
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Projects | Websites and Digital Products by Ignivance",
+  title: "Website Portfolio: Live Client Projects | Ignivance",
   description:
     "Websites and digital products built by Ignivance for Pooja Sounds, Best Ambulance Service, Outstation Ambulance, Sri Sai Deekshitha Ambulance and more.",
   path: "/projects",

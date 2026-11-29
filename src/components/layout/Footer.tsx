@@ -16,6 +16,7 @@ export function Footer() {
 
   const columns = [
     { title: "Services", links: navigationConfig.footer.services },
+    { title: "Specialities", links: navigationConfig.footer.specialities },
     { title: "Company", links: navigationConfig.footer.company },
     { title: "Work", links: projects.map((p) => ({ label: p.clientName, href: `/projects/${p.slug}` })) },
   ];
@@ -43,7 +44,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="grid gap-10 pt-12 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.3fr]">
+        <div className="grid gap-10 pt-12 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr_1.3fr]">
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white/55">{col.title}</h2>
@@ -79,7 +80,7 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-            <address className="mt-5 text-[0.9375rem] not-italic leading-relaxed text-white/70">{company.location.address}</address>
+            <p className="mt-5 text-[0.9375rem] leading-relaxed text-white/70">Remote team, based in Hyderabad.<br />Serving clients across India and abroad.</p>
           </div>
         </div>
 

@@ -5,7 +5,7 @@ import { Magnetic } from "@/components/layout/Magnetic";
 import { LiveBuild } from "./LiveBuild";
 
 const FACTS = [
-  { icon: MapPin, text: "Based in Hitech City, Hyderabad" },
+  { icon: MapPin, text: "Hyderabad team, working remotely" },
   { icon: FileCheck2, text: "Fixed quote before work starts" },
   { icon: BadgeIndianRupee, text: "Published starting prices" },
   { icon: KeyRound, text: "You own the code and domain" },
@@ -23,8 +23,8 @@ export function Hero() {
             <span aria-hidden="true">·</span> Automation <span aria-hidden="true">·</span> Marketing
           </span>
         </p>
-        <h1 id="hero-heading" className="t-display mx-auto mt-6 max-w-[17ch]">
-          Software That Grows With Your{" "}
+        <h1 id="hero-heading" className="t-display mx-auto mt-6 max-w-[19ch]">
+          Hyderabad Web Development That Grows Your{" "}
           <em className="t-accent relative inline-block">
             Business
             <svg className="brush absolute -bottom-[0.06em] left-0 h-[0.18em] w-full" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
@@ -34,7 +34,7 @@ export function Hero() {
           .
         </h1>
         <p className="t-lead mx-auto mt-6 max-w-[34rem]">
-          We design, build and grow websites, apps and systems for businesses in Hyderabad and beyond.
+          Ignivance is a web development company in Hyderabad. We design, build and grow websites, apps and software for businesses across India.
         </p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
           <Magnetic>

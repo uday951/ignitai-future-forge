@@ -1,33 +1,52 @@
 # Ignivance
 
-> Ignivance Technology is a technology and digital business solutions company in Hyderabad, India, founded in 2024. It helps businesses establish, transform and grow through websites, e-commerce, custom software, ERP and CRM systems, mobile apps, AI solutions, digital marketing and business automation. Tagline: "Where Ideas Take Shape."
+> Ignivance Technology is a web development and digital solutions company based in Hyderabad, India, founded in 2024. It is a remote team that designs and builds websites, e-commerce stores, custom software, ERP and CRM systems, mobile apps, AI solutions and business automation, and provides SEO and digital marketing. Custom business websites start at ₹85,000; marketing plans start at ₹35,000 per month. Clients get a fixed written quote before work starts and own their code.
 
 ## Services
-- [Website Design & Development](https://ignivance.in/services/web-development): Custom, fast, search-ready websites. From ₹85,000; typically 3 to 6 weeks.
-- [E-commerce Solutions](https://ignivance.in/services/ecommerce): Online stores, payments and order management.
-- [Custom Software, ERP & CRM](https://ignivance.in/services/software-solutions): Internal tools, CRM and ERP built around how a business works.
-- [Mobile App Development](https://ignivance.in/services/app-development): Cross-platform Android and iOS apps.
-- [AI Solutions & AI Agents](https://ignivance.in/services/ai-solutions): Assistants, agents and document processing grounded in a business's own data.
-- [Digital Marketing & Social Media](https://ignivance.in/services/digital-marketing): SEO, Google Business Profile, paid ads and social media. From ₹35,000 per month.
-- [Business Automation](https://ignivance.in/services/business-automation): Connecting tools and automating repetitive work. From ₹45,000.
-- [All services](https://ignivance.in/services)
+- [Website Design & Development](https://ignivance.in/services/web-development/): Custom, fast, search-ready websites. From ₹85,000; typically 3 to 6 weeks.
+- [E-commerce Solutions](https://ignivance.in/services/ecommerce/): Online stores, payments and order management.
+- [Custom Software, ERP & CRM](https://ignivance.in/services/software-solutions/): Internal tools, CRM and ERP built around how a business works.
+- [Mobile App Development](https://ignivance.in/services/app-development/): Cross-platform Android and iOS apps.
+- [AI Solutions & AI Agents](https://ignivance.in/services/ai-solutions/): Assistants, agents and document processing grounded in a business's own data.
+- [Digital Marketing & Social Media](https://ignivance.in/services/digital-marketing/): SEO, Google Business Profile, paid ads and social media. From ₹35,000 per month.
+- [Business Automation](https://ignivance.in/services/business-automation/): Connecting tools and automating repetitive work. From ₹45,000.
+- [All services](https://ignivance.in/services/)
+
+## Specialities
+- [Website design company in Hyderabad](https://ignivance.in/website-design-company-hyderabad/)
+- [SEO company in Hyderabad](https://ignivance.in/seo-company-hyderabad/)
+- [Website redesign without losing rankings](https://ignivance.in/website-redesign-services/)
+- [Website maintenance](https://ignivance.in/website-maintenance-services/)
+- [Landing pages for Google and Meta ads](https://ignivance.in/landing-page-design-services/)
+- [Next.js and React development](https://ignivance.in/nextjs-development-company/)
+- [Websites for small businesses in Hyderabad](https://ignivance.in/small-business-website-hyderabad/)
+- [MVP development for startups](https://ignivance.in/startup-mvp-development/)
+
+## Industries
+- [Ambulance and emergency services](https://ignivance.in/industries/ambulance-and-emergency-service-websites/)
+- [Events and weddings](https://ignivance.in/industries/event-and-wedding-business-websites/)
+- [Clinics and hospitals](https://ignivance.in/industries/clinic-and-hospital-websites/)
+- [Real estate](https://ignivance.in/industries/real-estate-websites/)
+- [Restaurants and cafes](https://ignivance.in/industries/restaurant-and-cafe-websites/)
+- [Schools and coaching centres](https://ignivance.in/industries/school-and-coaching-websites/)
 
 ## Projects
-- [Pooja Sounds](https://ignivance.in/projects/pooja-sounds): Website for a Hyderabad sound, lighting and decoration company.
-- [Best Ambulance Service](https://ignivance.in/projects/best-ambulance-service): Emergency ambulance website with one-tap calling and WhatsApp booking.
-- [Outstation Ambulance Services](https://ignivance.in/projects/outstation-ambulance): Long-distance patient transport enquiries from Hyderabad.
-- [Sri Sai Deekshitha Ambulance](https://ignivance.in/projects/sri-sai-deekshitha-ambulance): Mobile-first site for a Hyderabad ambulance operator.
-- [Dead Body Freezer Box Hyderabad](https://ignivance.in/projects/dead-body-freezer-box-hyderabad): 24x7 freezer box rental enquiries.
-- [Grand Diva International](https://ignivance.in/projects/grand-diva-international): Registration and information site for an international pageant.
+- [Pooja Sounds](https://ignivance.in/projects/pooja-sounds/): Website for a Hyderabad sound, lighting and decoration company.
+- [Best Ambulance Service](https://ignivance.in/projects/best-ambulance-service/): Emergency ambulance website with one-tap calling and WhatsApp booking.
+- [Outstation Ambulance Services](https://ignivance.in/projects/outstation-ambulance/): Long-distance patient transport enquiries from Hyderabad.
+- [Sri Sai Deekshitha Ambulance](https://ignivance.in/projects/sri-sai-deekshitha-ambulance/): Mobile-first site for a Hyderabad ambulance operator.
+- [Dead Body Freezer Box Hyderabad](https://ignivance.in/projects/dead-body-freezer-box-hyderabad/): 24x7 freezer box rental enquiries.
+- [Grand Diva International](https://ignivance.in/projects/grand-diva-international/): Registration and information site for an international pageant.
 
 ## Company
-- [About](https://ignivance.in/about)
-- [Careers](https://ignivance.in/careers)
-- [How we work](https://ignivance.in/process)
-- [Journal](https://ignivance.in/blog)
+- [About](https://ignivance.in/about/)
+- [Careers](https://ignivance.in/careers/)
+- [How we work](https://ignivance.in/process/)
+- [Journal](https://ignivance.in/blog/)
 
 ## Contact
 - Email: ignivance@zohomail.in
 - Phone and WhatsApp: +91 7989442841
-- Address: Hitech City, Madhapur, Hyderabad, Telangana 500081, India
-- [Start a project](https://ignivance.in/contact)
+- Location: remote team based in Hyderabad, Telangana, India (no public office address)
+- Hours: Monday to Saturday, 9:30 AM to 7:30 PM IST
+- [Start a project](https://ignivance.in/contact/)

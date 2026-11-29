@@ -1,6 +1,8 @@
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Shorter <title> for search results (falls back to title). */
+  seoTitle?: string;
   excerpt: string;
   content: string; // Markdown / formatted HTML paragraphs
   publishedAt: string;
@@ -19,6 +21,7 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     slug: "why-we-ditched-wordpress-for-nextjs",
+    seoTitle: "Why We Stopped Building on WordPress",
     title: "Why We Stopped Building Client Sites on WordPress (And Never Looked Back)",
     excerpt: "Page builders promise freedom but deliver 2.8MB asset payloads, fragile plugin dependencies, and database vulnerabilities. Here is what happened when we switched our clients to custom Next.js architectures.",
     publishedAt: "2024-09-15",
@@ -62,6 +65,7 @@ WordPress remains adequate for personal blogs and non-critical brochure sites. B
   },
   {
     slug: "technical-seo-checklist-for-indian-businesses",
+    seoTitle: "Technical SEO Checklist for Indian Businesses",
     title: "The No-Nonsense Technical SEO Blueprint for Indian SMEs and Startups",
     excerpt: "Most SEO guides regurgitate generic advice like 'write quality content'. Here are the exact technical levers (schema, regional indexing, and Core Web Vitals) that actually move Google rankings in competitive local niches.",
     publishedAt: "2024-10-02",
@@ -104,6 +108,7 @@ Ensure your website footer contains your full physical address with identical wo
   },
   {
     slug: "why-ai-generated-websites-look-cheap",
+    seoTitle: "Why AI-Generated Websites Look Cheap",
     title: "Why AI-Generated Websites Look Cheap (And How to Build Real Craft)",
     excerpt: "One-click AI website builders churn out the exact same purple gradient cards, centered heroes, and hollow corporate fluff. Here is why discerning clients immediately recognize the difference.",
     publishedAt: "2024-10-10",
@@ -148,6 +153,7 @@ The best compliment a client can receive about their website is: *"This feels li
   },
   {
     slug: "how-much-does-website-development-cost-in-india-2026",
+    seoTitle: "Website Development Cost in India (2026)",
     title: "How Much Does Custom Web Development Cost in India in 2026? (Honest Pricing Breakdown)",
     excerpt: "From ₹15,000 freelance templates to ₹5,00,000+ custom Next.js engineering sprints. Here is an unvarnished breakdown of what real web development costs in India, what you actually pay for, and where agencies cut corners.",
     publishedAt: "2024-10-18",
@@ -192,6 +198,7 @@ Your website is your primary 24/7 sales representative. Saving ₹40,000 upfront
   },
   {
     slug: "how-to-hire-a-digital-marketing-agency-in-hyderabad",
+    seoTitle: "How to Hire a Digital Marketing Agency in Hyderabad",
     title: "How to Hire a Digital Marketing Agency in Hyderabad (Without Wasting Money on Vanity Metrics)",
     excerpt: "Sick of agencies presenting shiny PDF decks with 50,000 impressions but zero customer inquiries? Here are 5 hard questions to ask before signing a digital marketing retainer in Hyderabad.",
     publishedAt: "2024-10-22",

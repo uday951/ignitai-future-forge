@@ -11,11 +11,12 @@ import { BuildTrack } from "@/components/home/BuildTrack";
 import { additionalServices, services } from "@/data/services";
 import { projects } from "@/data/projects";
 import { constructMetadata, getServiceJsonLd } from "@/lib/seo";
+import { landingHref, landingPages } from "@/data/landings";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Services | Web, Software, Apps, AI & Marketing | Ignivance",
+  title: "Web Development Services in Hyderabad | Ignivance",
   description:
-    "Website development, e-commerce, custom software, ERP and CRM, mobile apps, AI solutions, digital marketing and business automation from Ignivance, Hyderabad.",
+    "Web development services in Hyderabad: websites, e-commerce, custom software, ERP and CRM, mobile apps, AI, SEO and digital marketing, with published starting prices.",
   path: "/services",
 });
 
@@ -45,6 +46,21 @@ export default function ServicesPage() {
           Start a Project <ArrowRight size={17} aria-hidden="true" />
         </Link>
       </PageHero>
+
+      <section aria-label="Specialities" className="pb-16">
+        <div className="wrap text-center">
+          <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-ink/70">Specialities and industries</h2>
+          <ul className="mt-5 flex flex-wrap justify-center gap-2.5">
+            {landingPages.map((p) => (
+              <li key={p.slug}>
+                <Link href={landingHref(p)} className="chip">
+                  {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section aria-labelledby="plan-heading" className="section bg-paper-2">
         <SectionHeader

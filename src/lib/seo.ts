@@ -1,6 +1,10 @@
 import { Metadata } from "next";
 import { company } from "@/data/company";
 import { services } from "@/data/services";
+import type { LandingPage } from "@/data/landings";
+
+/** Absolute URL with the trailing slash the static export serves. */
+export const abs = (path: string) => `${company.url}${path === "/" || path === "" ? "/" : `${path.replace(/\/$/, "")}/`}`;
 
 interface SEOProps {
   title: string;
@@ -46,7 +50,7 @@ export function constructMetadata({
   modifiedTime,
   authors
 }: SEOProps): Metadata {
-  const url = `${company.url}${path === "/" ? "/" : `${path}/`}`; // trailing slash: static export serves folders
+  const url = abs(path); // trailing slash: static export serves folders
   const formattedTitle = formatSeoTitle(title);
   const formattedDesc = formatSeoDescription(description);
 
@@ -97,12 +101,12 @@ export function constructMetadata({
 export function getOrganizationJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": ["Organization", "ProfessionalService"],
     "@id": `${company.url}/#organization`,
     name: company.name,
     legalName: company.legalName,
     url: company.url,
-    logo: `${company.url}/icon.png`,
+    logo: `${company.url}/logo.png`,
     image: `${company.url}/og-image.jpg`,
     slogan: company.tagline,
     description: company.positioning,
@@ -130,18 +134,26 @@ export function getOrganizationJsonLd() {
         ]
       }
     ],
+    // Remote team: city only, no street address.
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Hitech City, Madhapur",
       addressLocality: "Hyderabad",
       addressRegion: "Telangana",
-      postalCode: "500081",
       addressCountry: "IN"
     },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: company.location.geo.latitude,
-      longitude: company.location.geo.longitude
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      telephone: company.contact.phone,
+      email: company.contact.email,
+      areaServed: "IN",
+      availableLanguage: ["English", "Hindi", "Telugu"]
+    },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "09:30",
+      closes: "19:30"
     },
     areaServed: [
       { "@type": "City", name: "Hyderabad" },
@@ -151,21 +163,19 @@ export function getOrganizationJsonLd() {
       { "@type": "Country", name: "United Kingdom" },
       { "@type": "Country", name: "United Arab Emirates" }
     ],
-    knowsAbout: services.map((sv) => sv.title),
+    knowsAbout: [
+      ...services.map((sv) => sv.title),
+      "Web development", "Website design", "Search engine optimisation", "Next.js", "React", "UI/UX design", "Mobile app development", "AI automation"
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Ignivance services",
       itemListElement: services.map((sv) => ({
         "@type": "Offer",
-        itemOffered: { "@type": "Service", name: sv.title, url: `${company.url}/services/${sv.slug}` },
+        itemOffered: { "@type": "Service", name: sv.title, url: abs(`/services/${sv.slug}`) },
       })),
     },
-    sameAs: [
-      company.social.linkedin,
-      company.social.instagram,
-      company.social.github,
-      company.social.googleBusiness
-    ]
+    sameAs: [company.social.linkedin, company.social.instagram, company.social.github, company.social.googleBusiness].filter(Boolean)
   };
 }
 
@@ -174,8 +184,9 @@ export function getWebSiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${company.url}/#website`,
-    url: company.url,
+    url: abs("/"),
     name: company.name,
+    alternateName: ["Ignivance", "Ignivance Technology Hyderabad"],
     description: company.positioning,
     publisher: {
       "@id": `${company.url}/#organization`
@@ -192,7 +203,7 @@ export function getBreadcrumbJsonLd(items: { name: string; item: string }[]) {
       "@type": "ListItem",
       position: index + 1,
       name: crumb.name,
-      item: crumb.item.startsWith("http") ? crumb.item : `${company.url}${crumb.item}`
+      item: crumb.item.startsWith("http") ? crumb.item : abs(crumb.item)
     }))
   };
 }
@@ -204,9 +215,12 @@ export function getServiceJsonLd(service: { title: string; slug: string; summary
     serviceType: service.title,
     name: service.title,
     description: service.summary,
-    url: `${company.url}/services/${service.slug}`,
+    url: abs(`/services/${service.slug}`),
     provider: { "@id": `${company.url}/#organization` },
-    areaServed: { "@type": "Country", name: "India" },
+    areaServed: [
+      { "@type": "City", name: "Hyderabad" },
+      { "@type": "Country", name: "India" }
+    ],
     ...(service.startingAt
       ? { offers: { "@type": "Offer", priceCurrency: "INR", description: `Starts at ${service.startingAt}` } }
       : {}),
@@ -246,7 +260,7 @@ export function getCreativeWorkJsonLd(work: {
     },
     about: work.industry,
     ...(work.year ? { dateCreated: work.year } : {}),
-    url: `${company.url}/projects/${work.slug}`,
+    url: abs(`/projects/${work.slug}`),
     sameAs: work.liveUrl
   };
 }
@@ -265,7 +279,7 @@ export function getArticleJsonLd(post: {
     description: post.excerpt,
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
-    url: `${company.url}/blog/${post.slug}`,
+    url: abs(`/blog/${post.slug}`),
     author: {
       "@type": "Person",
       name: post.author.name,
@@ -276,7 +290,40 @@ export function getArticleJsonLd(post: {
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${company.url}/blog/${post.slug}`
+      "@id": abs(`/blog/${post.slug}`)
     }
+  };
+}
+
+/* Search landing pages: the page itself plus the service it describes. */
+export function getLandingJsonLd(page: LandingPage, path: string, name: string) {
+  const url = abs(path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: page.metaTitle,
+        description: page.metaDescription,
+        inLanguage: "en-IN",
+        isPartOf: { "@id": `${company.url}/#website` },
+        about: { "@id": `${url}#service` },
+        speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1"] }
+      },
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name,
+        serviceType: page.label,
+        description: page.answer,
+        url,
+        provider: { "@id": `${company.url}/#organization` },
+        areaServed: page.local
+          ? [{ "@type": "City", name: "Hyderabad" }, { "@type": "State", name: "Telangana" }, { "@type": "Country", name: "India" }]
+          : [{ "@type": "Country", name: "India" }]
+      }
+    ]
   };
 }

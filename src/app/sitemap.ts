@@ -3,8 +3,9 @@ import { company } from "@/data/company";
 import { services } from "@/data/services";
 import { projects } from "@/data/projects";
 import { blogPosts } from "@/data/blog";
+import { landingHref, landingPages } from "@/data/landings";
 
-const SITE_UPDATED = new Date("2026-11-15");
+const SITE_UPDATED = new Date("2026-11-29");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = company.url;
@@ -12,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 1. Core Static Pages
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
+      url: `${baseUrl}/`,
       lastModified: SITE_UPDATED,
       changeFrequency: "weekly",
       priority: 1.0,
@@ -109,5 +110,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...workRoutes, ...blogRoutes];
+  // 5. Search landing pages and the industries hub
+  const landingRoutes: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/industries/`, lastModified: SITE_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+    ...landingPages.map((p) => ({
+      url: `${baseUrl}${landingHref(p)}/`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: p.kind === "service" ? 0.9 : 0.8,
+    })),
+  ];
+
+  return [...staticRoutes, ...serviceRoutes, ...landingRoutes, ...workRoutes, ...blogRoutes];
 }

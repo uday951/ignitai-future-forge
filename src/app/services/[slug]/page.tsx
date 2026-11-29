@@ -22,7 +22,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!s) return {};
   return constructMetadata({
     title: `${s.title} in Hyderabad | Ignivance`,
-    description: s.summary,
+    description: `${s.summary} ${s.startingAt ? `From ${s.startingAt}. ` : ""}Hyderabad team, fixed written quote before work starts.`,
     path: `/services/${s.slug}`,
     keywords: [s.primaryKeyword, ...s.keywords],
   });

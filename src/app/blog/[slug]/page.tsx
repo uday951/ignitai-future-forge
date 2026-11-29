@@ -16,7 +16,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const post = blogPosts.find((p) => p.slug === params.slug);
   if (!post) return {};
   return constructMetadata({
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
     path: `/blog/${post.slug}`,
     keywords: [post.primaryKeyword, ...post.secondaryKeywords],

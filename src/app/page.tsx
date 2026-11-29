@@ -10,11 +10,14 @@ import { TabSwitcher } from "@/components/home/TabSwitcher";
 import { Founders } from "@/components/home/Founders";
 import { IgniteForm } from "@/components/home/IgniteForm";
 import { SparkJourney } from "@/components/spark/SparkJourney";
+import { SearchLinks, homeFaqs } from "@/components/home/SearchLinks";
+import { AreasServed } from "@/components/landing/AreasServed";
+import { FaqList } from "@/components/FaqList";
 
 export const metadata = constructMetadata({
-  title: "Ignivance | Websites, Apps and Software in Hyderabad",
+  title: "Web Development Company in Hyderabad | Ignivance",
   description:
-    "Ignivance designs, builds and grows websites, apps, custom software and automation for businesses in Hyderabad and beyond. Fixed quotes, published starting prices.",
+    "Ignivance is a web development company in Hyderabad building fast websites, e-commerce, apps, custom software and SEO. Websites from ₹85,000, fixed quotes.",
   path: "/",
 });
 
@@ -73,7 +76,23 @@ export default function Home() {
 
       <Founders />
 
-      <section aria-labelledby="ignite-heading" className="section relative bg-white" data-section="Start" id="ignite">
+      <SearchLinks />
+
+      <div className="relative">
+        <Lane side="right" />
+        <Lane side="right" at="bottom" />
+        <AreasServed className="bg-paper-2" />
+      </div>
+
+      <section aria-labelledby="home-faq-heading" className="section relative bg-white" data-section="Questions" id="questions">
+        <Lane side="right" />
+        <SectionHeader id="home-faq-heading" eyebrow="Questions" title="Before You *Ask*" />
+        <div className="wrap above-path mt-12 max-w-[48rem]">
+          <FaqList faqs={homeFaqs} />
+        </div>
+      </section>
+
+      <section aria-labelledby="ignite-heading" className="section relative bg-paper-2" data-section="Start" id="ignite">
         <Lane side="right" />
         <SectionHeader
           id="ignite-heading"

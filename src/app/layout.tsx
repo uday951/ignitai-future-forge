@@ -24,9 +24,9 @@ const sans = Space_Grotesk({
 });
 
 export const metadata: Metadata = constructMetadata({
-  title: "Ignivance | Digital Solutions, Web Development & AI Innovation",
+  title: "Web Development Company in Hyderabad | Ignivance",
   description:
-    "Ignivance builds websites, custom software, mobile applications, AI solutions and digital experiences that help businesses innovate and grow.",
+    "Ignivance is a web development company in Hyderabad building websites, e-commerce, mobile apps, custom software, SEO and AI automation for growing businesses.",
   path: "/",
 });
 

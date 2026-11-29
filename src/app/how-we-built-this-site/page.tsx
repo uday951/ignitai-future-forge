@@ -165,7 +165,7 @@ export default function HowWeBuiltPage() {
               Start a project
             </Link>{" "}
             or{" "}
-            <Link href="/work" className="link">
+            <Link href="/projects" className="link">
               see the work
             </Link>
             .

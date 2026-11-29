@@ -126,7 +126,7 @@ export default function PrivacyPage() {
           body: (
             <>
               <p>
-                {company.name}, {company.location.address}
+                {company.name}, Hyderabad, Telangana, India
               </p>
               <p>
                 Email{" "}

@@ -1,6 +1,7 @@
 import { services } from "@/data/services";
 import { projects } from "@/data/projects";
 import { blogPosts } from "@/data/blog";
+import { landingHref, serviceLandings } from "@/data/landings";
 
 export interface NavLink {
   label: string;
@@ -23,8 +24,13 @@ export const navigationConfig = {
       { label: "Careers", href: "/careers" },
       { label: "Journal", href: "/blog" },
       { label: "How we work", href: "/process" },
+      { label: "Industries", href: "/industries" },
     ] as NavLink[],
     services: services.map((s) => ({ label: s.label, href: `/services/${s.slug}` })),
+    specialities: [
+      ...serviceLandings.map((p) => ({ label: p.label, href: landingHref(p) })),
+      { label: "Industries", href: "/industries" },
+    ] as NavLink[],
     legal: [
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms & Conditions", href: "/terms" },

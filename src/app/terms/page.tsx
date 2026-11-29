@@ -29,7 +29,7 @@ export default function TermsPage() {
           title: "Who we are",
           body: (
             <p>
-              The site is operated by {company.legalName}, {company.location.address}.{" "}
+              The site is operated by {company.legalName}, Hyderabad, Telangana, India.{" "}
               <ToConfirm>registered company name, registration number and GSTIN.</ToConfirm>
             </p>
           ),
