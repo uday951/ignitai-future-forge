@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { constructMetadata, getOrganizationJsonLd, getWebSiteJsonLd } from "@/lib/seo";
 import { CursorFollower } from "@/components/layout/CursorFollower";
+import { adsenseClient } from "@/data/jobs";
 
 
 const mono = IBM_Plex_Mono({
@@ -23,12 +24,16 @@ const sans = Space_Grotesk({
   display: "swap",
 });
 
-export const metadata: Metadata = constructMetadata({
-  title: "Web Development Company in Hyderabad | Ignivance",
-  description:
-    "Ignivance is a web development company in Hyderabad building websites, e-commerce, mobile apps, custom software, SEO and AI automation for growing businesses.",
-  path: "/",
-});
+export const metadata: Metadata = {
+  ...constructMetadata({
+    title: "Web Development Company in Hyderabad | Ignivance",
+    description:
+      "Ignivance is a web development company in Hyderabad building websites, e-commerce, mobile apps, custom software, SEO and AI automation for growing businesses.",
+    path: "/",
+  }),
+  /* Verifies the site for Google AdSense. It loads no ads; ads load only on /jobs/. */
+  other: { "google-adsense-account": adsenseClient },
+};
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",

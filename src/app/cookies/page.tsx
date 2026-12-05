@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { LegalPage, ToConfirm } from "@/components/LegalPage";
+import { LegalPage } from "@/components/LegalPage";
 import { company } from "@/data/company";
 import { constructMetadata } from "@/lib/seo";
 
@@ -16,7 +16,7 @@ export default function CookiesPage() {
     <LegalPage
       title="Cookie Policy"
       path="/cookies"
-      updated="15 November 2026"
+      updated="5 December 2026"
       intro={
         <p>
           Cookies are small files a website can store in your browser. This page explains what {company.domain} stores
@@ -30,14 +30,21 @@ export default function CookiesPage() {
           body: (
             <>
               <p>
-                The site does not set cookies, and it does not use analytics, advertising or tracking tools. Fonts are
-                served from our own domain, so loading a page does not contact Google or other font services.
+                Most of the site sets no cookies and uses no analytics or tracking tools. Fonts are served from our own
+                domain, so loading a page does not contact Google or other font services.
               </p>
               <p>
-                <ToConfirm>
-                  if analytics, a chat widget or advertising pixels are added later, list them here with what they store
-                  and add a consent banner before they load.
-                </ToConfirm>
+                The one exception is our jobs page (ignivance.in/jobs), which shows ads from Google AdSense. Google and its partners may set cookies there to show and measure
+                ads, including ads based on your earlier visits to this and other websites. You can turn off
+                personalised ads at{" "}
+                <a className="link" href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
+                  Google Ads Settings
+                </a>
+                , and read how Google uses data at{" "}
+                <a className="link" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+                  policies.google.com
+                </a>
+                .
               </p>
             </>
           ),
@@ -57,8 +64,8 @@ export default function CookiesPage() {
           title: "Your choices",
           body: (
             <p>
-              You can block or delete cookies in your browser settings at any time. Because this site sets none, doing so
-              does not affect how it works.
+              You can block or delete cookies in your browser settings at any time. Doing so does not affect how this site
+              works; on the jobs page you may simply see less relevant ads.
             </p>
           ),
         },

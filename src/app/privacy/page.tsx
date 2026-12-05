@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       path="/privacy"
-      updated="15 November 2026"
+      updated="5 December 2026"
       intro={
         <p>
           This policy covers {company.domain}, run by {company.name} in Hyderabad, India. It explains what the site
@@ -38,12 +38,13 @@ export default function PrivacyPage() {
                 message.
               </p>
               <p>
-                <strong>When you browse:</strong> the site itself does not use analytics, advertising or tracking cookies.
+                <strong>When you browse:</strong> the site does not use analytics or tracking cookies, except that our jobs
+                page shows Google AdSense ads, and Google may use cookies there to show and measure ads.
                 Our hosting provider keeps standard server logs, such as IP address, browser type and the pages requested,
                 to run and protect the service. <ToConfirm>name the hosting provider and its log retention period.</ToConfirm>
               </p>
               <p>
-                <strong>Cookies:</strong> the site does not set cookies. See the{" "}
+                <strong>Cookies:</strong> only the Google AdSense ads on the jobs page use cookies. See the{" "}
                 <Link href="/cookies" className="link">Cookie Policy</Link>.
               </p>
             </>
