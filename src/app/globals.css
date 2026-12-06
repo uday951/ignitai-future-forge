@@ -243,6 +243,21 @@
     transition: background-size 300ms var(--ease);
     padding-bottom: 2px;
   }
+  /* Rule 6 (tap targets): text links and small controls get an invisible 48px hit area */
+  .link-draw,
+  .link-quiet,
+  .hit { position: relative; }
+  .link-draw::after,
+  .link-quiet::after,
+  .hit::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 48px);
+    height: max(100%, 48px);
+    transform: translate(-50%, -50%);
+  }
   .link-draw:hover,
   .link-draw:focus-visible { background-size: 100% 1.5px; }
 
@@ -282,8 +297,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    min-height: 2.5rem;
-    padding: 0.45rem 1.1rem;
+    min-height: 3rem;
+    padding: 0.5rem 1.15rem;
     border-radius: 999px;
     border: 1px solid var(--line-strong);
     background: #fff;
@@ -349,7 +364,7 @@
     font-size: 0.875rem;
     font-weight: 700;
     color: var(--ink);
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.5rem;
   }
   .field {
     width: 100%;

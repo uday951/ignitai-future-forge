@@ -50,7 +50,7 @@ export function TabSwitcher() {
                 tabIndex={idx === i ? 0 : -1}
                 onClick={() => go(i)}
                 onKeyDown={(e) => onKey(e, i)}
-                className={`flex min-h-[2.5rem] max-w-[14rem] flex-none items-center gap-2 rounded-t-lg px-3.5 text-[0.8125rem] font-semibold transition-colors ${
+                className={`flex min-h-12 max-w-[14rem] flex-none items-center gap-2 rounded-t-lg px-3.5 text-[0.8125rem] font-semibold transition-colors ${
                   idx === i ? "bg-ink text-white" : "text-white/60 hover:bg-white/5 hover:text-white"
                 }`}
               >
@@ -69,7 +69,7 @@ export function TabSwitcher() {
               href={item.project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex flex-none items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-white hover:bg-white/20"
+              className="hit inline-flex flex-none items-center gap-1 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-white hover:bg-white/20"
             >
               <span className="hidden sm:inline">Visit live site</span>
               <span className="sm:hidden">Visit</span>
@@ -133,13 +133,13 @@ export function TabSwitcher() {
           </Link>
         </div>
         <div className="flex items-center gap-3">
-          <button type="button" onClick={() => go(idx - 1)} aria-label="Previous site" className="grid h-11 w-11 place-items-center rounded-full border border-line-strong bg-white text-ink hover:border-ink">
+          <button type="button" onClick={() => go(idx - 1)} aria-label="Previous site" className="grid h-12 w-12 place-items-center rounded-full border border-line-strong bg-white text-ink hover:border-ink">
             <ArrowLeft size={18} aria-hidden="true" />
           </button>
           <p className="min-w-[3.5rem] text-center text-sm font-semibold text-muted" aria-live="polite">
             {idx + 1} of {items.length}
           </p>
-          <button type="button" onClick={() => go(idx + 1)} aria-label="Next site" className="grid h-11 w-11 place-items-center rounded-full border border-line-strong bg-white text-ink hover:border-ink">
+          <button type="button" onClick={() => go(idx + 1)} aria-label="Next site" className="grid h-12 w-12 place-items-center rounded-full border border-line-strong bg-white text-ink hover:border-ink">
             <ArrowRight size={18} aria-hidden="true" />
           </button>
         </div>

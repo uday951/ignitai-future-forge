@@ -33,7 +33,7 @@ export default function AboutPage() {
       {/* Story */}
       <section aria-labelledby="story-heading" className="section bg-paper-2">
         <SectionHeader id="story-heading" eyebrow="Our story" title={`Started in Hyderabad in *${company.establishedYear}*`} />
-        <div className="wrap mt-10 max-w-[44rem] space-y-5 text-center text-[1.125rem] leading-relaxed text-text" data-reveal>
+        <div className="wrap mt-10 max-w-[44rem] space-y-5 text-left text-[1.125rem] leading-relaxed text-text" data-reveal>
           <p>
             We started Ignivance with a simple belief: a good idea deserves more than a template. It deserves a clear
             strategy, the right technology and careful execution.

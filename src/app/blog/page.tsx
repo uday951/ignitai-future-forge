@@ -41,7 +41,7 @@ export default function BlogIndexPage() {
         </p>
         <div className="md:col-span-9">
           <h2 className="t-h2 max-w-[24ch]">
-            <Link href={`/blog/${latest.slug}`} className="hover:underline hover:decoration-1 hover:underline-offset-8">
+            <Link href={`/blog/${latest.slug}`} className="hit hover:underline hover:decoration-1 hover:underline-offset-8">
               {latest.title}
             </Link>
           </h2>

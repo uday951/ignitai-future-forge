@@ -42,8 +42,7 @@ export default function JobsPage() {
         <div className="wrap max-w-[52rem]">
           <JobBoard jobs={list} builtOn={builtOn} />
           <p className="t-small mx-auto mt-12 max-w-xl text-center">
-            Ignivance is not the employer and does not collect applications. Details can change, so always check the
-            official page before applying. This page shows ads to keep it free.
+            We are not the employer. Check the official page before applying. Ads keep this page free.
           </p>
         </div>
       </section>

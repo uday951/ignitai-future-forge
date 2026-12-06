@@ -18,7 +18,7 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
           /* clipboard blocked: the visible text can still be selected */
         }
       }}
-      className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold opacity-70 transition-opacity hover:opacity-100"
+      className="hit inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold opacity-70 transition-opacity hover:opacity-100"
       aria-label={done ? `${label} copied` : `Copy ${label}`}
     >
       {done ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}

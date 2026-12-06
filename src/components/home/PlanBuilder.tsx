@@ -63,6 +63,9 @@ export function PlanBuilder({ preselect }: { preselect?: string }) {
                   </span>
                 </span>
                 <span className="mt-4 text-base font-bold text-ink">{s.label}</span>
+                <span className={`mt-1 text-sm ${s.startingAt ? "font-bold text-ember-strong" : "text-muted"}`}>
+                  {s.startingAt ? `From ${s.startingAt}` : "Quoted after a call"}
+                </span>
                 <span className="mt-1.5 text-sm leading-snug text-muted">{s.summary}</span>
               </button>
               <Link

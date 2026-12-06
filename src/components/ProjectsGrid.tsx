@@ -65,12 +65,12 @@ export function ProjectsGrid({ projects, categories }: { projects: GridProject[]
                     {p.industry} · {p.categories.join(", ")}
                   </p>
                   <h2 className="t-h3 mt-1">
-                    <Link href={`/projects/${p.slug}`} className="hover:underline hover:decoration-1 hover:underline-offset-4">
+                    <Link href={`/projects/${p.slug}`} className="hit hover:underline hover:decoration-1 hover:underline-offset-4">
                       {p.name}
                     </Link>
                   </h2>
                   <p className="t-small mt-2">{p.summary}</p>
-                  <Link href={`/projects/${p.slug}`} className="mt-3 inline-flex items-center gap-2 text-[0.9375rem] font-bold text-ember-strong">
+                  <Link href={`/projects/${p.slug}`} className="hit mt-3 inline-flex items-center gap-2 text-[0.9375rem] font-bold text-ember-strong">
                     View case study <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </div>

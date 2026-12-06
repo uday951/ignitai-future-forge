@@ -69,7 +69,7 @@ export default function ProcessPage() {
                 {phase.name}
               </h2>
               <p className="mt-3 text-[1.1875rem] font-medium leading-snug tracking-[-0.01em] text-ink">{phase.tagline}</p>
-              <p className="t-small mt-3 max-w-prose">{phase.description}</p>
+              <p className="t-small mt-3 max-w-[62ch]">{phase.description}</p>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {[
                   ["What we need from you", phase.inputsRequired],
@@ -106,7 +106,7 @@ export default function ProcessPage() {
           id="after-heading"
           eyebrow="After launch"
           title="We Stay *After* Launch"
-          sub="Most clients keep us on a monthly plan for updates, monitoring and small features. You can also take the code in-house: the repository, design files and hosting accounts are yours."
+          sub="Most clients keep a monthly plan for updates and small features. Or take it in-house: the code and accounts are yours."
         />
         <p className="mt-8 text-center">
           <Link href="/services/web-development" className="link-draw font-bold text-ember-strong">

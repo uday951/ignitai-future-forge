@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { ChevronDown, Mail } from "lucide-react";
+import { BriefcaseBusiness, ChevronDown, Mail } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { SectionHeader } from "@/components/layout/Accent";
@@ -72,10 +72,12 @@ export default function CareersPage() {
         <div className="wrap mt-12 max-w-[48rem]">
           {positions.length === 0 ? (
             <div className="card p-8 text-center md:p-10">
-              <p className="t-h3">There are no open positions right now.</p>
+              <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-mist text-ink">
+                <BriefcaseBusiness size={28} strokeWidth={1.5} aria-hidden="true" />
+              </span>
+              <p className="t-h3 mt-6">There are no open positions right now.</p>
               <p className="t-small mx-auto mt-3 max-w-lg">
-                We still like to hear from people who would enjoy this kind of work. Send your CV and a few lines about what
-                you want to build, and we will get in touch when a role opens.
+                Send your CV and a few lines about what you want to build. We will get in touch when a role opens.
               </p>
               <a href={mail("CV for future roles")} className="btn btn-primary mt-6">
                 <Mail size={17} aria-hidden="true" /> Email {careersEmail}

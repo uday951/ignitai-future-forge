@@ -21,7 +21,7 @@ export default function ContactPage() {
     { icon: Mail, label: "Email", text: company.contact.email, href: `mailto:${company.contact.email}` },
     { icon: Phone, label: "Phone", text: company.contact.phone, href: `tel:${tel}` },
     { icon: MessageCircle, label: "WhatsApp", text: "Start a chat", href: company.contact.whatsappUrl, external: true },
-    { icon: MapPin, label: "Where we work", text: "Remote, based in Hyderabad. We meet by video or at your office." },
+    { icon: MapPin, label: "Where we work", text: "Remote, based in Hyderabad. Video calls or your office." },
   ];
 
   return (
@@ -73,12 +73,12 @@ export default function ContactPage() {
         </ul>
         <ul className="mt-8 flex justify-center gap-3">
           <li>
-            <a href={company.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Ignivance on LinkedIn" className="grid h-11 w-11 place-items-center rounded-full border border-line-strong bg-white text-ink hover:border-ink">
+            <a href={company.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Ignivance on LinkedIn" className="grid h-12 w-12 place-items-center rounded-full border border-line-strong bg-white text-ink hover:border-ink">
               <LinkedinIcon />
             </a>
           </li>
           <li>
-            <a href={company.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Ignivance on Instagram" className="grid h-11 w-11 place-items-center rounded-full border border-line-strong bg-white text-ink hover:border-ink">
+            <a href={company.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Ignivance on Instagram" className="grid h-12 w-12 place-items-center rounded-full border border-line-strong bg-white text-ink hover:border-ink">
               <InstagramIcon />
             </a>
           </li>

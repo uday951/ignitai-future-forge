@@ -131,7 +131,7 @@ export function ContactForm({ initialService }: { initialService?: string }) {
         Fields marked required must be filled in. Everything else is optional.
       </p>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="field-label">
             Your name <span className="font-normal text-ink-3">(required)</span>
@@ -161,7 +161,7 @@ export function ContactForm({ initialService }: { initialService?: string }) {
         </div>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
         <div>
           <label htmlFor="service" className="field-label">
             Service required

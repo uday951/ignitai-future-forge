@@ -198,9 +198,9 @@ export function LiveBuild() {
           onChange={(e) => setIdea(e.target.value)}
           placeholder="What are you building?"
           autoComplete="off"
-          className="min-w-0 flex-1 bg-transparent text-[0.9375rem] text-text outline-none placeholder:text-[#7a8194]"
+          className="min-h-12 min-w-0 flex-1 bg-transparent text-[0.9375rem] text-text outline-none placeholder:text-[#7a8194]"
         />
-        <button type="submit" className="btn btn-primary min-h-[2.75rem] px-5">
+        <button type="submit" className="btn btn-primary px-5">
           Get a plan <ArrowRight size={16} aria-hidden="true" />
         </button>
       </form>

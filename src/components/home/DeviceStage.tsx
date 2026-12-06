@@ -97,7 +97,7 @@ export function DeviceStage() {
                       onClick={() => setSpot(spot === i ? null : i)}
                       aria-expanded={spot === i}
                       aria-label={`${i + 1}. ${h.title}`}
-                      className="absolute z-[2] -translate-x-1/2 -translate-y-1/2"
+                      className="hit absolute z-[2] -translate-x-1/2 -translate-y-1/2"
                       style={{ left: `${h.x}%`, top: `calc(${h.y} / 1200 * 100cqw)` }}
                     >
                       <span
@@ -181,7 +181,7 @@ export function DeviceStage() {
               type="button"
               aria-pressed={view === v}
               onClick={() => setView(v)}
-              className={`min-h-[2.5rem] rounded-full px-5 text-sm font-semibold capitalize transition-colors ${
+              className={`min-h-12 rounded-full px-5 text-sm font-semibold capitalize transition-colors ${
                 view === v ? "bg-ink text-white" : "text-ink hover:bg-paper-2"
               }`}
             >

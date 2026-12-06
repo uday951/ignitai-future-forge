@@ -57,7 +57,7 @@ export function Navbar() {
       }`}
     >
       <div className="wrap-wide flex h-[4.5rem] items-center justify-between gap-6">
-        <Link href="/" className="relative z-10 text-[1.375rem]" aria-label={`${company.shortName}, home`}>
+        <Link href="/" className="hit relative z-10 text-[1.375rem]" aria-label={`${company.shortName}, home`}>
           <Wordmark dotProps={{ "data-spark-origin": "true" }} />
         </Link>
 
@@ -89,7 +89,7 @@ export function Navbar() {
             {company.contact.phone}
           </a>
           <Magnetic>
-            <Link href="/contact" className="btn btn-primary hidden min-h-[2.75rem] px-5 sm:inline-flex">
+            <Link href="/contact" className="btn btn-primary hidden px-5 sm:inline-flex">
               Start a Project <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </Magnetic>
@@ -97,7 +97,7 @@ export function Navbar() {
             ref={buttonRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-paper-2 lg:hidden"
+            className="inline-flex h-12 w-12 items-center justify-center rounded-full text-ink hover:bg-paper-2 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}

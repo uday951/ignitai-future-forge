@@ -120,7 +120,7 @@ export function IgniteForm() {
       onSubmit={onSubmit}
       className="rounded-frame border border-line bg-white p-6 shadow-lift md:p-10"
     >
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2">
         {field("name", "Your name", <input id="ignite-name" name="name" autoComplete="name" value={v.name} onChange={set("name")} className="field" {...aria("name")} />)}
         {field(
           "contact",
@@ -128,7 +128,7 @@ export function IgniteForm() {
           <input id="ignite-contact" name="contact" autoComplete="email" inputMode="email" value={v.contact} onChange={set("contact")} className="field" {...aria("contact")} />,
         )}
       </div>
-      <div className="mt-5">
+      <div className="mt-8">
         {field(
           "message",
           "What do you want to build?",

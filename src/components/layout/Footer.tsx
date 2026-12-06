@@ -48,7 +48,7 @@ export function Footer() {
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white/55">{col.title}</h2>
-              <ul className="mt-5 space-y-2.5 text-[0.9375rem]">
+              <ul className="mt-5 space-y-6 text-[0.9375rem] md:space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.href}>
                     <Link href={l.href} className="link-draw text-white/80 hover:text-white">
@@ -61,7 +61,7 @@ export function Footer() {
           ))}
           <div>
             <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white/55">Contact</h2>
-            <ul className="mt-5 space-y-2 text-[0.9375rem]">
+            <ul className="mt-5 space-y-4 text-[0.9375rem] md:space-y-2">
               <li className="flex flex-wrap items-center gap-1">
                 <a href={`mailto:${company.contact.email}`} className="link-draw break-all text-white/85 hover:text-white">
                   {company.contact.email}
@@ -88,7 +88,7 @@ export function Footer() {
           <p className="text-white/65">
             © {year} {company.name}
           </p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-white/75">
+          <ul className="flex flex-wrap gap-x-6 gap-y-6 text-white/75 sm:gap-y-2">
             {navigationConfig.footer.legal.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="link-draw hover:text-white">

@@ -13,7 +13,7 @@ export function BackToTop() {
         else window.scrollTo({ top: 0, behavior: "smooth" });
         document.getElementById("main")?.focus({ preventScroll: true });
       }}
-      className="inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-2 text-sm font-semibold text-white/85 hover:bg-white hover:text-ink"
+      className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/30 px-4 py-2 text-sm font-semibold text-white/85 hover:bg-white hover:text-ink"
     >
       Back to top <ArrowUp size={15} aria-hidden="true" />
     </button>

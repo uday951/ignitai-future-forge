@@ -54,7 +54,9 @@ export function PageHero({
             <span className="spark-ring" />
           </span>
         </h1>
-        {intro && <div className="t-lead mx-auto mt-6 max-w-[38rem]">{intro}</div>}
+        {intro && (
+          <div className={`t-lead mx-auto mt-6 max-w-[38rem] ${typeof intro === "string" && intro.length > 115 ? "text-left sm:text-center" : ""}`}>{intro}</div>
+        )}
         {children && <div className="mt-9 flex flex-wrap justify-center gap-3">{children}</div>}
       </div>
     </section>

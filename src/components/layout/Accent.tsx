@@ -51,7 +51,7 @@ export function SectionHeader({
         <Accent text={title} />
       </Tag>
       {sub && (
-        <p className="t-lead mx-auto mt-5 max-w-[36rem]" data-reveal>
+        <p className={`t-lead mx-auto mt-5 max-w-[36rem] ${typeof sub === "string" && sub.length > 115 ? "text-left sm:text-center" : ""}`} data-reveal>
           {sub}
         </p>
       )}

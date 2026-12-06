@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { constructMetadata, getOrganizationJsonLd, getWebSiteJsonLd } from "@/lib/seo";
 import { CursorFollower } from "@/components/layout/CursorFollower";
+import { MobileCta } from "@/components/layout/MobileCta";
 import { adsenseClient } from "@/data/jobs";
 
 
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <Footer />
+        <MobileCta />
         <SmoothScroll />
         <CursorFollower />
       </body>

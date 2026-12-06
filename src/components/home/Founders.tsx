@@ -46,7 +46,7 @@ export function Founders() {
                   href={m.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-none items-center gap-1 rounded-full border border-line-strong bg-white px-3.5 py-2 text-sm font-semibold text-ink hover:border-ink"
+                  className="hit inline-flex flex-none items-center gap-1 rounded-full border border-line-strong bg-white px-3.5 py-2 text-sm font-semibold text-ink hover:border-ink"
                   aria-label={`${m.name} on LinkedIn`}
                 >
                   LinkedIn <ArrowUpRight size={14} aria-hidden="true" />

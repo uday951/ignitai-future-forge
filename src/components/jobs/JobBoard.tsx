@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, CalendarClock, MapPin, Search } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, CalendarClock, GraduationCap, MapPin, Search, Share2, Wallet } from "lucide-react";
 import { jobCategories, type JobCategory, type JobLink } from "@/data/jobs";
 
 type Filter = "All" | JobCategory;
@@ -34,11 +34,16 @@ export function JobBoard({ jobs, builtOn }: { jobs: JobLink[]; builtOn: string }
       (!q || [j.title, j.company, j.location, j.batch ?? ""].some((s) => s.toLowerCase().includes(q)))
   );
 
+  /* Rule 5: an empty state explains what is coming and offers one action */
   if (open.length === 0) {
     return (
-      <div className="card p-8 text-center md:p-10">
-        <p className="t-h3">New openings are added here every day.</p>
-        <p className="t-small mx-auto mt-3 max-w-lg">Nothing is open right now. Check back tomorrow.</p>
+      <div className="card p-8 text-center md:p-12">
+        <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-mist text-ink">
+          <BriefcaseBusiness size={28} strokeWidth={1.5} aria-hidden="true" />
+        </span>
+        <p className="t-h3 mt-6">New openings land here every day</p>
+        <p className="t-small mx-auto mt-3 max-w-sm">Nothing is open right now. Save this page and check back tomorrow.</p>
+        <ShareButton />
       </div>
     );
   }
@@ -55,7 +60,7 @@ export function JobBoard({ jobs, builtOn }: { jobs: JobLink[]; builtOn: string }
                 type="button"
                 aria-pressed={filter === f}
                 onClick={() => setFilter(f)}
-                className={`rounded-full px-4 py-2 text-sm font-medium ring-1 transition-colors ${
+                className={`min-h-12 rounded-full px-5 text-sm font-semibold ring-1 transition-colors ${
                   filter === f ? "bg-ink text-white ring-ink" : "bg-white text-ink ring-ink/15 hover:ring-ink/40"
                 }`}
               >
@@ -71,7 +76,7 @@ export function JobBoard({ jobs, builtOn }: { jobs: JobLink[]; builtOn: string }
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Company, role or city"
-            className="w-full rounded-full bg-white py-2.5 pl-10 pr-4 text-base ring-1 ring-ink/15 focus:outline-none focus:ring-2 focus:ring-ember"
+            className="min-h-12 w-full rounded-full bg-white py-2.5 pl-10 pr-4 text-base ring-1 ring-ink/15 focus:outline-none focus:ring-2 focus:ring-ember"
           />
         </label>
       </div>
@@ -96,22 +101,24 @@ export function JobBoard({ jobs, builtOn }: { jobs: JobLink[]; builtOn: string }
                   <dd>{j.location}</dd>
                 </div>
                 {j.batch && (
-                  <div>
-                    <dt className="inline">Eligible: </dt>
-                    <dd className="inline">{j.batch}</dd>
+                  <div className="flex items-center gap-1.5">
+                    <dt className="sr-only">Who can apply</dt>
+                    <GraduationCap size={15} aria-hidden="true" />
+                    <dd>{j.batch}</dd>
                   </div>
                 )}
                 {j.salary && (
-                  <div>
-                    <dt className="inline">Pay: </dt>
-                    <dd className="inline">{j.salary}</dd>
+                  <div className="flex items-center gap-1.5">
+                    <dt className="sr-only">Pay</dt>
+                    <Wallet size={15} aria-hidden="true" />
+                    <dd className="font-semibold text-ink">{j.salary}</dd>
                   </div>
                 )}
                 {j.lastDate && (
                   <div className="flex items-center gap-1.5">
+                    <dt className="sr-only">Last date</dt>
                     <CalendarClock size={15} aria-hidden="true" />
-                    <dt className="inline">Apply by</dt>
-                    <dd className="inline">{fmt(j.lastDate)}</dd>
+                    <dd>Apply by {fmt(j.lastDate)}</dd>
                   </div>
                 )}
               </dl>
@@ -132,5 +139,27 @@ export function JobBoard({ jobs, builtOn }: { jobs: JobLink[]; builtOn: string }
         </ul>
       )}
     </div>
+  );
+}
+
+/* Shares the page link (native share sheet on phones, copy elsewhere). */
+function ShareButton() {
+  const [done, setDone] = useState(false);
+  const share = async () => {
+    const url = window.location.href;
+    try {
+      if (navigator.share) await navigator.share({ title: document.title, url });
+      else {
+        await navigator.clipboard.writeText(url);
+        setDone(true);
+      }
+    } catch {
+      /* dismissed */
+    }
+  };
+  return (
+    <button type="button" onClick={share} className="btn btn-primary mt-7">
+      <Share2 size={16} aria-hidden="true" /> {done ? "Link copied" : "Share this page"}
+    </button>
   );
 }

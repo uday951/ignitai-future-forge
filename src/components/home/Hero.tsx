@@ -34,7 +34,7 @@ export function Hero() {
           .
         </h1>
         <p className="t-lead mx-auto mt-6 max-w-[34rem]">
-          Ignivance is a web development company in Hyderabad. We design, build and grow websites, apps and software for businesses across India.
+          Ignivance is a web development company in Hyderabad, building websites, apps and software that grow your business.
         </p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
           <Magnetic>
