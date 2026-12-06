@@ -20,14 +20,21 @@ type Pt = { x: number; y: number };
 export function SparkJourney() {
   const layerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
-  const aheadRef = useRef<SVGPathElement>(null);
-  const doneRef = useRef<SVGPathElement>(null);
+  const doneSvgRef = useRef<SVGSVGElement>(null);
+  const clipRef = useRef<HTMLDivElement>(null);
+  const clipInnerRef = useRef<HTMLDivElement>(null);
+  const aheadRef = useRef<SVGGElement>(null);
+  const doneRef = useRef<SVGGElement>(null);
   const sparkRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const layer = layerRef.current!;
     const svg = svgRef.current!;
+    const doneSvg = doneSvgRef.current!;
+    const clip = clipRef.current!;
+    const clipInner = clipInnerRef.current!;
+    let pageH = 0;
     const ahead = aheadRef.current!;
     const done = doneRef.current!;
     const spark = sparkRef.current!;
@@ -37,7 +44,6 @@ export function SparkJourney() {
     let ys: number[] = [];
     let xs: number[] = [];
     let ls: number[] = [];
-    let total = 0;
     let first: Pt = { x: 0, y: 0 };
     let last: Pt = { x: 0, y: 0 };
     let raf = 0;
@@ -72,9 +78,13 @@ export function SparkJourney() {
       const w = document.documentElement.clientWidth;
       const h = document.documentElement.scrollHeight;
       layer.style.height = `${h}px`;
-      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-      svg.setAttribute("width", String(w));
-      svg.setAttribute("height", String(h));
+      clip.style.height = `${h}px`;
+      pageH = h;
+      for (const s of [svg, doneSvg]) {
+        s.setAttribute("viewBox", `0 0 ${w} ${h}`);
+        s.setAttribute("width", String(w));
+        s.setAttribute("height", String(h));
+      }
 
       const pts: Pt[] = [];
       lamps = [];
@@ -93,15 +103,24 @@ export function SparkJourney() {
       for (const p of pts) if (!clean.length || p.y > clean[clean.length - 1].y + 6) clean.push(p);
       if (clean.length < 2) return;
 
-      let d = `M${clean[0].x},${clean[0].y}`;
+      // One short path per curve instead of one page-tall path: the browser then only redraws
+      // the pieces inside each screen tile it paints, which keeps phone scrolling smooth.
+      const ns = "http://www.w3.org/2000/svg";
+      const aheadPaths: SVGPathElement[] = [];
+      const donePaths: SVGPathElement[] = [];
       for (let i = 1; i < clean.length; i++) {
         const a = clean[i - 1];
         const b = clean[i];
         const k = (b.y - a.y) * 0.5;
-        d += ` C${a.x},${a.y + k} ${b.x},${b.y - k} ${b.x},${b.y}`;
+        const d = `M${a.x},${a.y} C${a.x},${a.y + k} ${b.x},${b.y - k} ${b.x},${b.y}`;
+        for (const list of [aheadPaths, donePaths]) {
+          const path = document.createElementNS(ns, "path");
+          path.setAttribute("d", d);
+          list.push(path);
+        }
       }
-      ahead.setAttribute("d", d);
-      done.setAttribute("d", d);
+      ahead.replaceChildren(...aheadPaths);
+      done.replaceChildren(...donePaths);
 
       // Sample the curves in plain maths (no SVG measuring), which keeps a rebuild to ~1ms.
       ys = [clean[0].y];
@@ -129,10 +148,6 @@ export function SparkJourney() {
           py = y;
         }
       }
-      total = len;
-      // Dash units follow our measured length, whatever the browser's own measure is.
-      done.setAttribute("pathLength", String(total));
-      done.style.strokeDasharray = `${total} ${total}`;
       first = clean[0];
       last = clean[clean.length - 1];
       update();
@@ -166,9 +181,12 @@ export function SparkJourney() {
         target = target + (last.y - target) * e;
       }
       target = Math.min(last.y, Math.max(first.y, target));
-      const { x, l } = lookup(target);
+      const { x } = lookup(target);
       if (intro >= 1) for (const lamp of lamps) if (lamp.y <= target + 2) lite(lamp.el);
-      done.style.strokeDashoffset = String(total - l);
+      // Reveal the travelled part of the path down to the spark. Two opposite translations on
+      // GPU layers clip it without repainting the page-tall SVG on every scroll frame.
+      clip.style.transform = `translate3d(0, ${target - pageH}px, 0)`;
+      clipInner.style.transform = `translate3d(0, ${pageH - target}px, 0)`;
 
       let px = x;
       let py = target;
@@ -247,9 +265,15 @@ export function SparkJourney() {
     <>
       <div ref={layerRef} className="spark-layer" aria-hidden="true">
         <svg ref={svgRef} className="absolute left-0 top-0 overflow-visible" fill="none">
-          <path ref={aheadRef} stroke="rgb(16 32 74 / 0.2)" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="0.1 9" />
-          <path ref={doneRef} stroke="#F2541B" strokeWidth="1.5" strokeLinecap="round" />
+          <g ref={aheadRef} stroke="rgb(16 32 74 / 0.2)" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="0.1 9" />
         </svg>
+        <div ref={clipRef} className="absolute left-0 top-0 w-full overflow-hidden will-change-transform">
+          <div ref={clipInnerRef} className="will-change-transform">
+            <svg ref={doneSvgRef} className="block overflow-visible" fill="none">
+              <g ref={doneRef} stroke="#F2541B" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          </div>
+        </div>
       </div>
       <div ref={sparkRef} className="spark" style={{ opacity: 0 }} aria-hidden="true">
         <span className="spark-ring" />

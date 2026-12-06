@@ -46,6 +46,11 @@ const BUILT: Record<string, string> = {
 export function LiveBuild() {
   const [stage, setStage] = useState(0); // 0 empty, 1 wireframe, 2 layout, 3 real site, 4 live
   const [mode, setMode] = useState<Mode>("website");
+  // The phone screenshot loads only once the "App" view is opened.
+  const [appSeen, setAppSeen] = useState(false);
+  useEffect(() => {
+    if (mode === "app") setAppSeen(true);
+  }, [mode]);
   const [idea, setIdea] = useState("");
   const tabsRef = useRef<HTMLDivElement>(null);
 
@@ -140,6 +145,7 @@ export function LiveBuild() {
             aria-hidden={mode !== "app"}
           >
             <div className="relative aspect-[9/19] overflow-hidden rounded-[1.6rem] border-[6px] border-ink bg-ink shadow-lift [container-type:size]">
+              {appSeen && (
               <Image
                 src={phone.mobile.src}
                 alt="Best Ambulance Service on a phone, built by Ignivance"
@@ -148,6 +154,7 @@ export function LiveBuild() {
                 sizes="240px"
                 className="lb-scroll absolute left-0 top-0 w-full hover:[transform:translateY(calc(-100%_+_100cqh))]"
               />
+              )}
             </div>
           </div>
           <div className="pointer-events-none absolute inset-0 bg-ink/40 transition-opacity duration-500" style={{ opacity: mode === "app" ? 1 : 0 }} />

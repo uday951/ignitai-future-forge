@@ -81,7 +81,7 @@ export const teamMembers = [
     name: "Uday Kiran",
     role: "Founder & CEO",
     title: "Principal Product Architect",
-    image: "/team/founder.jpg",
+    image: "/team/founder.webp",
     bio: "Full-stack engineer and product designer with hands-on mastery of Next.js, distributed backend systems, and high-conversion UI architecture. Founded Ignivance to replace bloated agency layers with direct engineering craftsmanship.",
     social: {
       linkedin: "https://www.linkedin.com/in/udaykiran-koshika-a51142283/",
@@ -93,7 +93,7 @@ export const teamMembers = [
     name: "Mahathi Godala",
     role: "Co-Founder",
     title: "Product Strategy & Community Lead",
-    image: "/team/co-founder.jpeg",
+    image: "/team/co-founder.webp",
     bio: "Product strategist and student community leader passionate about human-centered design, emerging web standards, and developer education. Ensures every engagement meets strict usability benchmarks and genuine business goals.",
     social: {
       linkedin: "https://www.linkedin.com/in/godala-mahathi/",

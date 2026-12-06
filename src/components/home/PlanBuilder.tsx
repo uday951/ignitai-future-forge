@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowRight, Check } from "lucide-react";
 import { services } from "@/data/services";
 import { ServiceIcon } from "@/components/ServiceIcon";

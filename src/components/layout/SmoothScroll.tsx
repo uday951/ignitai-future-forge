@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -10,8 +9,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 /*
  * Site-wide motion setup:
- * - Lenis smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync.
- *   Native scrolling is never blocked; Lenis is skipped entirely for reduced motion.
+ * - Native browser scrolling. (Lenis smooth scrolling was removed: it made scrolling trail
+ *   behind the wheel and ran work on every frame, which felt laggy, especially on phones.)
  * - [data-reveal] elements fade up as they enter the viewport.
  * - .ignitable elements light up (class is-lit + an "ignite" event) when they reach the middle
  *   of the screen. On the homepage the spark lights its own stations instead.
@@ -19,8 +18,8 @@ gsap.registerPlugin(ScrollTrigger);
  * Both are wired with IntersectionObservers plus a MutationObserver, so content that arrives
  * after a client-side navigation (or after the loading screen) is always picked up.
  */
-let lenis: Lenis | null = null;
-export const getLenis = () => lenis;
+/* Kept so older callers compile; there is no smooth-scroll instance any more. */
+export const getLenis = (): { scrollTo: (y: number | HTMLElement, o?: unknown) => void; stop: () => void; start: () => void } | null => null;
 
 const lite = (el: HTMLElement) => {
   if (el.classList.contains("is-lit")) return;
@@ -34,20 +33,7 @@ export function SmoothScroll() {
   useEffect(() => {
     document.documentElement.classList.add("js");
     (window as unknown as { __motionReady?: boolean }).__motionReady = true;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-
-    lenis = new Lenis({ lerp: 0.12, smoothWheel: true });
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (time: number) => lenis?.raf(time * 1000);
-    gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(500, 33);
-
-    return () => {
-      gsap.ticker.remove(tick);
-      lenis?.destroy();
-      lenis = null;
-    };
   }, []);
 
   // Reveals and ignitables, for whatever content is on the page now or arrives later.
@@ -114,7 +100,6 @@ export function SmoothScroll() {
       });
     });
 
-    lenis?.scrollTo(0, { immediate: true });
     wire();
     mo.observe(document.body, { childList: true, subtree: true });
     const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 400);

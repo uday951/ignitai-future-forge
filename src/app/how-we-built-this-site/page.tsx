@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { buildDecisions, buildMeasurements } from "@/data/how-we-built";

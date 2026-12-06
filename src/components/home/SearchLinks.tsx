@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowUpRight } from "lucide-react";
 import { Lane, SectionHeader } from "@/components/layout/Accent";
 import { industryLandings, landingHref, serviceLandings } from "@/data/landings";

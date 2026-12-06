@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import { navigationConfig } from "@/lib/internal-links";
@@ -52,7 +52,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-white/95 backdrop-blur transition-[border-color] duration-200 ${
+      className={`sticky top-0 z-50 bg-white transition-[border-color] duration-200 ${
         scrolled ? "border-b border-line" : "border-b border-transparent"
       }`}
     >

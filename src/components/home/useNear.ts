@@ -22,3 +22,24 @@ export function useNear(ref: RefObject<Element>, margin = "800px") {
   }, [ref, margin, near]);
   return near;
 }
+
+/*
+ * Lazy carousel images: render a slide's image only once it has been shown, instead of stacking
+ * every full-page screenshot at once. When the carousel is near the viewport the next slide's
+ * image is fetched in the background, so switching still feels instant.
+ */
+export function useShown(idx: number, near: boolean, nextSrcs: (i: number) => string[], count: number) {
+  const [shown, setShown] = useState<number[]>([idx]);
+  useEffect(() => {
+    setShown((s) => (s.includes(idx) ? s : [...s, idx]));
+  }, [idx]);
+  useEffect(() => {
+    if (!near) return;
+    const warm = () => nextSrcs((idx + 1) % count).forEach((src) => (new window.Image().src = src));
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(warm);
+    else window.setTimeout(warm, 300);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [near, idx, count]);
+  return (i: number) => shown.includes(i);
+}

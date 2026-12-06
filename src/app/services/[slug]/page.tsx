@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowRight, Check } from "lucide-react";

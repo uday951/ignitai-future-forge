@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { BRIEF_KEY } from "@/lib/brief";
 import { deliverBrief, type DeliveryResult } from "@/lib/deliver";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { company } from "@/data/company";
 import { services } from "@/data/services";
 

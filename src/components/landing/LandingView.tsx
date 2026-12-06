@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowRight, Check } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { SectionHeader } from "@/components/layout/Accent";

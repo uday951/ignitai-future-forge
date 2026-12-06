@@ -5,7 +5,7 @@ import Image from "next/image";
 import { BarChart3, FileText, Mail, MonitorSmartphone, Search, Zap } from "lucide-react";
 import { projectShots } from "@/data/project-shots";
 import { projects } from "@/data/projects";
-import { useNear } from "./useNear";
+import { useNear, useShown } from "./useNear";
 
 const DELIVERABLES = [
   { icon: MonitorSmartphone, text: "Responsive design" },
@@ -30,6 +30,7 @@ export function DeviceStage() {
   const [hover, setHover] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const near = useNear(stageRef);
+  const isShown = useShown(idx, near, (i) => [items[i].desktop.src, items[i].mobile.src], items.length);
   const item = items[idx];
 
   // The spark lights the first hotspot when it arrives.
@@ -74,10 +75,10 @@ export function DeviceStage() {
                 }}
               >
                 {/* Every project's screenshot is stacked here, so switching is instant */}
-                {items.map((it, i) => (near || i === idx) && (
+                {items.map((it, i) => isShown(i) && (
                   <Image
                     key={it.slug}
-                    loading={near ? "eager" : "lazy"}
+                    loading={near && i === idx ? "eager" : "lazy"}
                     src={it.desktop.src}
                     alt={i === idx ? `${it.project.clientName} website on a laptop` : ""}
                     aria-hidden={i !== idx}
@@ -142,10 +143,10 @@ export function DeviceStage() {
           }`}
         >
           <div className="relative aspect-[9/19] overflow-hidden rounded-[1.5rem] border-[6px] border-ink bg-ink shadow-lift [container-type:size]">
-            {items.map((it, i) => (near || i === idx) && (
+            {items.map((it, i) => isShown(i) && (
               <Image
                 key={it.slug}
-                loading={near ? "eager" : "lazy"}
+                loading={near && i === idx ? "eager" : "lazy"}
                 src={it.mobile.src}
                 alt={i === idx ? `${it.project.clientName} website on a phone` : ""}
                 aria-hidden={i !== idx}

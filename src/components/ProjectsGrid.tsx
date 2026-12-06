@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowRight } from "lucide-react";
 import type { ProjectCategory } from "@/data/projects";
 
@@ -53,7 +53,7 @@ export function ProjectsGrid({ projects, categories }: { projects: GridProject[]
                     <Image src={p.screenshot} alt="" fill sizes="(min-width: 768px) 600px, 100vw" className="object-cover object-top" />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center bg-paper-2">
-                      <Image src={p.logo} alt="" width={140} height={140} loading="eager" className="h-[8.75rem] w-[8.75rem] rounded-card bg-white object-contain p-3 shadow-lift" />
+                      <Image src={p.logo} alt="" width={140} height={140} className="h-[8.75rem] w-[8.75rem] rounded-card bg-white object-contain p-3 shadow-lift" />
                     </div>
                   )}
                 </div>

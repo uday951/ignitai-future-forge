@@ -2,11 +2,11 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Lock } from "lucide-react";
 import { projectShots } from "@/data/project-shots";
 import { projects } from "@/data/projects";
-import { useNear } from "./useNear";
+import { useNear, useShown } from "./useNear";
 
 const items = projectShots.map((s) => ({ ...s, project: projects.find((p) => p.slug === s.slug)! }));
 
@@ -17,6 +17,7 @@ export function TabSwitcher() {
   const swiped = useRef(false);
   const tabsRef = useRef<HTMLDivElement>(null);
   const near = useNear(tabsRef);
+  const isShown = useShown(idx, near, (i) => [items[i].desktop.src], items.length);
   const item = items[idx];
   const go = (i: number) => {
     const next = (i + items.length) % items.length;
@@ -102,10 +103,10 @@ export function TabSwitcher() {
               }
             }}
           >
-            {items.map((it, i) => (near || i === idx) && (
+            {items.map((it, i) => isShown(i) && (
               <Image
                 key={it.slug}
-                loading={near ? "eager" : "lazy"}
+                loading={near && i === idx ? "eager" : "lazy"}
                 src={it.desktop.src}
                 alt={i === idx ? `${it.project.clientName} home page` : ""}
                 aria-hidden={i !== idx}

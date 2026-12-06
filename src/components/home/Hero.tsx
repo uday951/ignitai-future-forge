@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowUpRight, BadgeIndianRupee, FileCheck2, KeyRound, MapPin } from "lucide-react";
 import { Magnetic } from "@/components/layout/Magnetic";
 import { LiveBuild } from "./LiveBuild";

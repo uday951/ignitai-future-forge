@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { getBreadcrumbJsonLd } from "@/lib/seo";
 import { Accent } from "./Accent";
 
