@@ -799,7 +799,11 @@ html.intro-go .intro-veil { animation: none; }
   height: calc(25% + var(--rad) * 2);
   border-radius: var(--rad);
   background: #070d1f;
+  clip-path: inset(0 0 0 0 round var(--rad));
+  transition: clip-path 440ms cubic-bezier(0.7, 0, 0.3, 1);
 }
+/* Each block closes towards the top-right, keeping its rounded corners */
+.intro-veil i.is-off { clip-path: inset(0 0 100% 100% round var(--rad)); }
 .intro-logo {
   position: absolute;
   left: 50%;

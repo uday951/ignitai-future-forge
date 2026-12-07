@@ -53,19 +53,23 @@ export function Intro() {
     const run = async () => {
       await wait(Math.max(0, 550 - (performance.now() - shownAt)));
       if (cancelled) return;
-      logo.style.transition = "opacity 260ms ease";
+      logo.style.transition = "opacity 320ms ease, transform 420ms cubic-bezier(0.65, 0, 0.35, 1)";
       logo.style.opacity = "0";
+      logo.style.transform = "translate(-50%, -50%) scale(0.9)";
       await wait(380);
       if (cancelled) return;
       // Stop the CSS safety timer: from here the script lifts the veil itself.
       root.classList.add("intro-go");
+      // Each diagonal shrinks away towards the top-right; the steps overlap so the wipe flows.
       for (let step = 0; step < STEPS; step++) {
         tiles.forEach((t) => {
-          if (Number(t.dataset.t) === step) t.style.visibility = "hidden";
+          if (Number(t.dataset.t) === step) t.classList.add("is-off");
         });
-        await wait(60);
+        await wait(55);
         if (cancelled) return;
       }
+      await wait(480);
+      if (cancelled) return;
       veil.style.visibility = "hidden";
       timer = window.setTimeout(() => root.classList.remove("intro", "intro-go"), 1800);
     };
