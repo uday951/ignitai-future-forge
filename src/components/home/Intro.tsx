@@ -11,7 +11,8 @@ import React, { useEffect } from "react";
  * before first paint, so returning visitors never see a flash. The page underneath is fully
  * loaded and usable the whole time (the veil ignores the pointer).
  */
-const DECIDE = `try{var d=document.documentElement;if(!sessionStorage.getItem('ig-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro');sessionStorage.setItem('ig-intro','1')}}catch(e){}`;
+// Add ?intro to the address to see it again in the same tab.
+const DECIDE = `try{var d=document.documentElement;if((!sessionStorage.getItem('ig-intro')||/[?&]intro/.test(location.search))&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro');sessionStorage.setItem('ig-intro','1')}}catch(e){}`;
 
 const COLS = 6;
 const ROWS = 4;
