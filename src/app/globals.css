@@ -770,7 +770,7 @@ ol:has(> li:nth-of-type(6).is-lit) .track-line-fill,
   /* Hero: plays on load (no scroll needed), after the intro when it runs */
   .js .rise { animation: rise 900ms var(--ease-out) both; animation-delay: calc(var(--intro-d, 0ms) + var(--d, 0ms)); }
   .js .rise-ln > span { animation: rise-ln 1000ms var(--ease-out) both; animation-delay: calc(var(--intro-d, 0ms) + var(--d, 0ms)); }
-  html.intro { --intro-d: 950ms; }
+  html.intro { --intro-d: 150ms; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
 @keyframes rise-ln { from { transform: translateY(108%); } }
@@ -784,7 +784,10 @@ html.intro .intro-veil {
   z-index: 100;
   overflow: hidden;
   pointer-events: none;
+  /* Safety: if scripts never start the wipe, lift the veil anyway */
+  animation: veil-safety 1ms steps(1, end) 9s forwards;
 }
+html.intro-go .intro-veil { animation: none; }
 /* Each tile overlaps its neighbours by the corner radius, so only the outer edge of the dark
    shows rounded steps while it is being wiped away. */
 .intro-veil i {
@@ -796,8 +799,6 @@ html.intro .intro-veil {
   height: calc(25% + var(--rad) * 2);
   border-radius: var(--rad);
   background: #070d1f;
-  animation: tile-off 1ms steps(1, end) forwards;
-  animation-delay: calc(1000ms + var(--t) * 60ms);
 }
 .intro-logo {
   position: absolute;
@@ -806,11 +807,15 @@ html.intro .intro-veil {
   width: clamp(34px, 3.4vw, 46px);
   height: auto;
   transform: translate(-50%, -50%);
-  animation: logo-in 450ms var(--ease-out) both, logo-out 260ms ease forwards 680ms;
+  animation: logo-in 450ms var(--ease-out) backwards;
 }
-@keyframes tile-off { to { opacity: 0; visibility: hidden; } }
+@keyframes veil-safety { to { visibility: hidden; } }
 @keyframes logo-in { from { opacity: 0; transform: translate(-50%, -50%) scale(0.86); } }
-@keyframes logo-out { to { opacity: 0; } }
+
+/* While the mark holds, the hero waits; its own delays count from the start of the wipe */
+html.intro:not(.intro-go) .rise,
+html.intro:not(.intro-go) .rise-ln > span,
+html.intro:not(.intro-go) .spread { animation-play-state: paused; }
 
 /* The hero strip gathers behind its centre card, then spreads out (as the veil clears) */
 @media (prefers-reduced-motion: no-preference) {

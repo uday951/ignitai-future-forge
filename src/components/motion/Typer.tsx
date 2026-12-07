@@ -38,7 +38,9 @@ export function Typer({ words, className = "", startAfter = 2400 }: { words: str
         t = window.setTimeout(tick, 2000);
       }
     };
-    t = window.setTimeout(tick, startAfter);
+    // Let the opening intro finish before the first word starts changing.
+    const introExtra = document.documentElement.classList.contains("intro") ? 2600 : 0;
+    t = window.setTimeout(tick, startAfter + introExtra);
     return () => window.clearTimeout(t);
   }, [words, startAfter]);
 
