@@ -717,3 +717,170 @@ ol:has(> li:nth-of-type(6).is-lit) .track-line-fill,
   margin-top: 2.5rem;
   max-width: 48rem;
 }
+
+/* ======================================================================
+   Cinematic homepage motion (intro, masked lines, clip reveals, drawn lines)
+   Everything below only moves when the visitor allows motion.
+   ====================================================================== */
+
+/* A masked line: text rises out of its own clipped row */
+.ln { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.ln > span { display: inline-block; }
+
+/* Typing word: reserves the width of its longest word so nothing around it moves */
+.typer { display: inline-grid; vertical-align: bottom; text-align: left; }
+.typer > * { grid-area: 1 / 1; white-space: nowrap; }
+.typer-ghost { visibility: hidden; }
+.typer-caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.9em;
+  margin-left: 0.04em;
+  vertical-align: -0.08em;
+  background: currentColor;
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal="mask"] { opacity: 1; transform: none; }
+  .js [data-reveal="mask"] .ln > span {
+    transform: translateY(108%);
+    transition: transform 900ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .js [data-reveal="mask"].is-in .ln > span { transform: none; }
+
+  .js [data-reveal="clip"] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(100% 0 0 0 round 24px);
+    transition: clip-path 1100ms var(--ease-out);
+  }
+  .js [data-reveal="clip"].is-in { clip-path: inset(0 0 0 0 round 24px); }
+
+  .js [data-reveal="line"] {
+    opacity: 1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1000ms var(--ease-out);
+  }
+  .js [data-reveal="line"].is-in { transform: none; }
+
+  /* Hero: plays on load (no scroll needed), after the intro when it runs */
+  .js .rise { animation: rise 900ms var(--ease-out) both; animation-delay: calc(var(--intro-d, 0ms) + var(--d, 0ms)); }
+  .js .rise-ln > span { animation: rise-ln 1000ms var(--ease-out) both; animation-delay: calc(var(--intro-d, 0ms) + var(--d, 0ms)); }
+  html.intro { --intro-d: 950ms; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+@keyframes rise-ln { from { transform: translateY(108%); } }
+
+/* ---------- Intro: the mark alone, a beat of dark, then a stepped wipe from bottom-left ---------- */
+.intro-veil { display: none; }
+html.intro .intro-veil {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Each tile overlaps its neighbours by the corner radius, so only the outer edge of the dark
+   shows rounded steps while it is being wiped away. */
+.intro-veil i {
+  --rad: 18px;
+  position: absolute;
+  left: calc(var(--c) * 100% / 6 - var(--rad));
+  top: calc(var(--r) * 25% - var(--rad));
+  width: calc(100% / 6 + var(--rad) * 2);
+  height: calc(25% + var(--rad) * 2);
+  border-radius: var(--rad);
+  background: #070d1f;
+  animation: tile-off 1ms steps(1, end) forwards;
+  animation-delay: calc(1000ms + var(--t) * 60ms);
+}
+.intro-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(34px, 3.4vw, 46px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  animation: logo-in 450ms var(--ease-out) both, logo-out 260ms ease forwards 680ms;
+}
+@keyframes tile-off { to { opacity: 0; visibility: hidden; } }
+@keyframes logo-in { from { opacity: 0; transform: translate(-50%, -50%) scale(0.86); } }
+@keyframes logo-out { to { opacity: 0; } }
+
+/* The hero strip gathers behind its centre card, then spreads out (as the veil clears) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .spread { animation: spread 1100ms var(--ease-out) both; animation-delay: calc(var(--intro-d, 0ms) + 250ms); }
+}
+@keyframes spread { from { transform: translateX(var(--fx)) scale(0.9); opacity: var(--fo); } }
+
+/* ---------- Hero backdrop: two soft glows drifting slowly ---------- */
+.hero-glow { position: absolute; border-radius: 999px; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-glow { animation: drift 18s ease-in-out infinite alternate; }
+  .hero-glow + .hero-glow { animation-duration: 22s; animation-direction: alternate-reverse; }
+}
+@keyframes drift { to { transform: translate3d(6%, 8%, 0) scale(1.08); } }
+
+/* Curved hero strip of real client sites */
+.hero-strip { perspective: 1400px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.hero-strip li { transform: rotateY(var(--ry)) translateZ(var(--tz)); }
+
+/* ---------- Work cards: a fanned stack of real screens ---------- */
+.fan img { transition: transform 700ms var(--ease-out); }
+.fan .fan-l { transform: translate(-22%, 6%) rotate(-7deg); }
+.fan .fan-r { transform: translate(34%, 8%) rotate(7deg); }
+.group:hover .fan .fan-l { transform: translate(-30%, 2%) rotate(-10deg); }
+.group:hover .fan .fan-r { transform: translate(44%, 3%) rotate(10deg); }
+.group:hover .fan .fan-c { transform: translateY(-4%) scale(1.03); }
+
+/* ---------- Services list: the other rows step back while one is hovered ---------- */
+@media (hover: hover) {
+  .svc-list:hover .svc-row:not(:hover) { opacity: 0.45; }
+}
+.svc-row { transition: opacity 300ms var(--ease); }
+
+/* ---------- Process path ---------- */
+.proc-step .proc-node { transition: background-color 400ms var(--ease), color 400ms var(--ease), border-color 400ms var(--ease), transform 500ms var(--ease-out), box-shadow 400ms var(--ease); }
+.proc-step .proc-copy { transition: opacity 500ms var(--ease); }
+.js .proc-step:not(.is-lit) .proc-copy { opacity: 0.42; }
+.proc-step.is-lit .proc-node { background: var(--ember); border-color: var(--ember); color: #fff; transform: scale(1.08); box-shadow: 0 0 0 8px rgb(242 84 27 / 0.18); }
+
+/* ---------- Founder badges swing once when they arrive ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .is-in .badge-swing { animation: swing 1800ms var(--ease-out); }
+}
+@keyframes swing {
+  0% { transform: rotate(6deg); }
+  30% { transform: rotate(-4deg); }
+  55% { transform: rotate(2deg); }
+  78% { transform: rotate(-1deg); }
+  100% { transform: rotate(0); }
+}
+
+/* ---------- FAQ: numbered rows that open smoothly ---------- */
+details.faq { interpolate-size: allow-keywords; }
+details.faq::details-content { block-size: 0; overflow: hidden; transition: block-size 380ms var(--ease-out), content-visibility 380ms allow-discrete; }
+details.faq[open]::details-content { block-size: auto; }
+.faq-plus { transition: transform 350ms var(--ease-out), background-color 250ms var(--ease), color 250ms var(--ease), border-color 250ms var(--ease); }
+details.faq[open] .faq-plus { transform: rotate(45deg); background: var(--ember); border-color: var(--ember); color: #fff; }
+
+/* ---------- Footer outro: a dotted wordmark that lights up under the cursor ---------- */
+.dot-word {
+  color: transparent;
+  background-image: radial-gradient(circle, rgb(255 255 255 / 0.32) 1.15px, transparent 1.6px);
+  background-size: 6px 6px;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.dot-word-hot {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--ember-soft, #FF7A45) 1.4px, transparent 1.8px);
+  -webkit-mask-image: radial-gradient(circle 140px at var(--mx, -999px) var(--my, -999px), #000 25%, transparent 100%);
+  mask-image: radial-gradient(circle 140px at var(--mx, -999px) var(--my, -999px), #000 25%, transparent 100%);
+}

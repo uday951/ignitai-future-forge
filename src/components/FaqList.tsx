@@ -6,8 +6,12 @@ export interface Faq {
   answer: string;
 }
 
-/** Native disclosure list: works without JavaScript and with the keyboard. */
-export function FaqList({ faqs, withSchema = true }: { faqs: Faq[]; withSchema?: boolean }) {
+/**
+ * Native disclosure list: works without JavaScript and with the keyboard.
+ * Rows open with a smooth height change where the browser supports it; the plus turns into a
+ * close mark. `numbered` adds 01, 02 ... before each question.
+ */
+export function FaqList({ faqs, withSchema = true, numbered = false }: { faqs: Faq[]; withSchema?: boolean; numbered?: boolean }) {
   return (
     <>
       {withSchema && (
@@ -17,18 +21,21 @@ export function FaqList({ faqs, withSchema = true }: { faqs: Faq[]; withSchema?:
         />
       )}
       <div className="border-t border-line">
-        {faqs.map((faq) => (
-          <details key={faq.question} className="group border-b border-line">
-            <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-[1.125rem] font-semibold leading-snug [&::-webkit-details-marker]:hidden">
-              <span>{faq.question}</span>
+        {faqs.map((faq, i) => (
+          <details key={faq.question} className="faq group border-b border-line">
+            <summary className="flex min-h-12 cursor-pointer list-none items-start justify-between gap-6 py-5 text-[1.125rem] font-semibold leading-snug [&::-webkit-details-marker]:hidden">
+              <span className="flex gap-4">
+                {numbered && <span className="mt-0.5 font-mono text-sm font-normal text-ink/55">{String(i + 1).padStart(2, "0")}</span>}
+                <span>{faq.question}</span>
+              </span>
               <span
                 aria-hidden="true"
-                className="mt-1 shrink-0 font-display text-2xl leading-none text-ink-3 group-open:rotate-45 motion-safe:transition-transform"
+                className="faq-plus grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line-strong font-display text-xl leading-none text-ink group-hover:border-ink"
               >
                 +
               </span>
             </summary>
-            <p className="t-small max-w-prose pb-6">{faq.answer}</p>
+            <p className={`t-small max-w-prose pb-6 ${numbered ? "pl-9" : ""}`}>{faq.answer}</p>
           </details>
         ))}
       </div>

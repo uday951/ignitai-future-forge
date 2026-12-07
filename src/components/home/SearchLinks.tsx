@@ -7,7 +7,7 @@ import { industryLandings, landingHref, serviceLandings } from "@/data/landings"
 /* Homepage: specialities and industries, linking to their own pages. */
 export function SearchLinks() {
   return (
-    <section aria-labelledby="special-heading" className="section relative bg-white" data-section="Specialities" id="specialities">
+    <section aria-labelledby="special-heading" className="section relative bg-paper-2" data-section="Specialities" id="specialities">
       <Lane side="right" />
       <Lane side="right" at="bottom" />
       <SectionHeader

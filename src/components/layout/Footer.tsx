@@ -6,7 +6,7 @@ import { projects } from "@/data/projects";
 import { navigationConfig } from "@/lib/internal-links";
 import { BackToTop } from "./BackToTop";
 import { CopyButton } from "./CopyButton";
-import { Wordmark } from "./Wordmark";
+import { DotWordmark } from "./DotWordmark";
 import { Lane } from "./Accent";
 
 /* Footer. On the homepage the spark ends its journey as the dot of the giant wordmark. */
@@ -101,12 +101,9 @@ export function Footer() {
         </div>
       </div>
 
-      {/* The landing: a giant wordmark whose dot the spark lands in */}
-      <div className="wrap-wide above-path pb-6" aria-hidden="true">
-        <Wordmark
-          className="w-full justify-center text-[clamp(3rem,13.5vw,12.5rem)] tracking-[0.02em] text-white/[0.08]"
-          dotProps={{ "data-spark-final": "true" }}
-        />
+      {/* The outro: a giant dotted wordmark that lights up under the cursor */}
+      <div className="wrap-wide above-path overflow-hidden pb-4 pt-4">
+        <DotWordmark />
       </div>
     </footer>
   );

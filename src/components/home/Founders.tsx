@@ -2,32 +2,45 @@ import React from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { teamMembers } from "@/data/company";
-import { Lane, SectionHeader } from "@/components/layout/Accent";
+import { Typer } from "@/components/motion/Typer";
 
 const NOTES: Record<string, { line: string; about: string }> = {
   "Uday Kiran": { line: "Leads design and engineering on every project.", about: "tech, builds and timelines" },
   "Mahathi Godala": { line: "Leads planning, delivery and client support.", about: "projects, delivery and support" },
 };
 
-/* The founders: real photos, a hover tilt and a note that slides out. */
+/* The founders: "Hello, we're ..." types itself; the photos hang like ID badges and swing in. */
 export function Founders() {
   return (
     <section aria-labelledby="founders-heading" className="section relative bg-paper-2" data-section="Founders" id="founders">
-      <Lane side="left" />
-      <Lane side="left" at="bottom" />
-      <SectionHeader
-        id="founders-heading"
-        eyebrow="The founders"
-        title="The People *Behind* It"
-        sub="A small team in Hyderabad. You talk to the people who build your project."
-      />
-      <ul className="wrap above-path mt-14 grid max-w-[56rem] gap-6 sm:grid-cols-2">
+      <div className="wrap max-w-[56rem]">
+        <p className="eyebrow" data-reveal>
+          The founders
+        </p>
+        <h2 id="founders-heading" className="t-h2 mt-5" data-reveal="mask">
+          <span className="ln">
+            <span>Hello,</span>
+          </span>
+          <span className="ln" style={{ "--i": 1 } as React.CSSProperties}>
+            <span>
+              we&rsquo;re <Typer words={["Uday & Mahathi.", "your build team.", "one call away."]} className="t-accent" />
+            </span>
+          </span>
+        </h2>
+        <p className="t-lead mt-5 max-w-[36rem]" data-reveal data-delay="200">
+          A small team in Hyderabad. You talk to the people who design and build your project, from the first call to launch day.
+        </p>
+      </div>
+      <ul className="wrap mt-14 grid max-w-[56rem] gap-10 sm:grid-cols-2 sm:gap-6">
         {teamMembers.map((m) => {
           const note = NOTES[m.name];
           return (
             <li key={m.name} className="group" data-reveal>
-              <div className="relative">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-frame bg-mist transition-transform duration-500 ease-out group-hover:-rotate-2">
+              {/* A lanyard: the badge hangs from it and swings once as it arrives */}
+              <div className="badge-swing relative origin-top pt-12">
+                <span aria-hidden="true" className="absolute left-1/2 top-0 h-12 w-[6px] -translate-x-1/2 rounded-full bg-ink" />
+                <span aria-hidden="true" className="absolute left-1/2 top-9 z-[1] h-5 w-9 -translate-x-1/2 rounded-md border-2 border-ink bg-paper-3" />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-frame bg-mist shadow-lift transition-transform duration-500 ease-out group-hover:-rotate-2">
                   <Image src={m.image} alt={`Portrait of ${m.name}`} fill sizes="(min-width: 640px) 440px, 100vw" className="object-cover" />
                 </div>
                 {note && (

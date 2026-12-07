@@ -46,7 +46,7 @@ export function SmoothScroll() {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
           const el = e.target as HTMLElement;
-          el.style.transitionDelay = `${Math.min(n++, 6) * 60}ms`;
+          el.style.transitionDelay = el.dataset.delay ? `${el.dataset.delay}ms` : `${Math.min(n++, 6) * 60}ms`;
           el.classList.add("is-in");
           revealIO.unobserve(el);
         }
