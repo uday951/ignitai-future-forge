@@ -859,18 +859,6 @@ html.intro:not(.intro-go) .spread { animation-play-state: paused; }
 .js .proc-step:not(.is-lit) .proc-copy { opacity: 0.42; }
 .proc-step.is-lit .proc-node { background: var(--ember); border-color: var(--ember); color: #fff; transform: scale(1.08); box-shadow: 0 0 0 8px rgb(242 84 27 / 0.18); }
 
-/* ---------- Founder badges swing once when they arrive ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .is-in .badge-swing { animation: swing 1800ms var(--ease-out); }
-}
-@keyframes swing {
-  0% { transform: rotate(6deg); }
-  30% { transform: rotate(-4deg); }
-  55% { transform: rotate(2deg); }
-  78% { transform: rotate(-1deg); }
-  100% { transform: rotate(0); }
-}
-
 /* ---------- FAQ: numbered rows that open smoothly ---------- */
 details.faq { interpolate-size: allow-keywords; }
 details.faq::details-content { block-size: 0; overflow: hidden; transition: block-size 380ms var(--ease-out), content-visibility 380ms allow-discrete; }

@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { background: rgb(247 246 242); }
+  :focus-visible { outline: 2px solid rgb(210 64 14); outline-offset: 2px; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-line-strong bg-white px-4 text-sm font-medium text-ink transition-colors hover:bg-paper-2 disabled:opacity-50;
+  }
+  .btn-primary { @apply border-ember-strong bg-ember-strong text-white hover:bg-[rgb(180_54_10)]; }
+  .btn-dark { @apply border-ink bg-ink text-white hover:bg-ink-2; }
+  .btn-sm { @apply min-h-8 px-3 text-xs; }
+  .icon-btn { @apply grid h-9 w-9 place-items-center rounded-md text-muted transition-colors hover:bg-paper-2 hover:text-ink; }
+  .input {
+    @apply block min-h-11 w-full rounded-md border border-line-strong bg-white px-3 text-sm text-text placeholder:text-muted/70 focus:border-ember-strong focus:outline-none focus:ring-2 focus:ring-ember/20;
+  }
+  textarea.input { @apply py-2.5; }
+  .table { @apply w-full text-left text-sm; }
+  .table th { @apply whitespace-nowrap border-b border-line bg-paper-2/60 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-muted; }
+  .table td { @apply border-b border-line px-4 py-3 align-middle; }
+  .table tbody tr:last-child td { @apply border-b-0; }
+  .table tbody tr:hover td { @apply bg-paper-2/40; }
+  .link { @apply font-medium text-ink underline-offset-2 hover:text-ember-strong hover:underline; }
+}
+
+/* ───────── Printable A4 documents ───────── */
+.doc-page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 24px auto;
+  background: white;
+  box-shadow: 0 20px 60px -30px rgb(16 32 74 / 0.35);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: rgb(20 27 45);
+  font-size: 10pt;
+  line-height: 1.5;
+}
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: white !important; }
+  .no-print { display: none !important; }
+  .doc-page { margin: 0; box-shadow: none; width: 210mm; min-height: 297mm; page-break-after: always; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

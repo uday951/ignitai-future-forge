@@ -7,16 +7,17 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/admin/"],
       },
       {
         userAgent: ["OAI-SearchBot", "PerplexityBot", "Applebot-Extended"],
         allow: "/",
+        disallow: ["/admin/"],
       },
       {
         userAgent: ["Google-Extended", "GPTBot", "ClaudeBot"],
         allow: ["/", "/blog/", "/services/", "/projects/", "/how-we-built-this-site"],
-        disallow: ["/api/"],
+        disallow: ["/api/", "/admin/"],
       },
     ],
     sitemap: `${company.url}/sitemap.xml`,

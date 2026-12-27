@@ -4,7 +4,6 @@ import { PageHero } from "@/components/layout/PageHero";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { SectionHeader } from "@/components/layout/Accent";
 import { StepCards } from "@/components/layout/Blocks";
-import { Founders } from "@/components/home/Founders";
 import { company, milestones, values } from "@/data/company";
 import { growthStages } from "@/data/process";
 import { constructMetadata } from "@/lib/seo";
@@ -12,7 +11,7 @@ import { constructMetadata } from "@/lib/seo";
 export const metadata: Metadata = constructMetadata({
   title: "About Ignivance | Web Development Team in Hyderabad",
   description:
-    "Ignivance is a technology and digital business solutions company in Hyderabad, founded in 2024. Our story, mission, values, approach and team.",
+    "Ignivance is a technology and digital business solutions company in Hyderabad, founded in 2024. Our story, mission, values and approach.",
   path: "/about",
 });
 
@@ -107,7 +106,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Founders />
 
       <CtaBand title="Let's build something *together*." />
     </>

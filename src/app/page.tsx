@@ -7,7 +7,6 @@ import { ClientLogos, WorkCards } from "@/components/home/WorkCards";
 import { ServiceList } from "@/components/home/ServiceList";
 import { ProcessPath } from "@/components/home/ProcessPath";
 import { DeviceStage } from "@/components/home/DeviceStage";
-import { Founders } from "@/components/home/Founders";
 import { Statement } from "@/components/home/Statement";
 import { FinalCta } from "@/components/home/FinalCta";
 import { SearchLinks, homeFaqs } from "@/components/home/SearchLinks";
@@ -25,7 +24,7 @@ export const metadata = constructMetadata({
 /*
  * Homepage, told as one story: intro, hero, clients, work, services, the process on a dark band
  * (its ember line draws as you scroll and runs on into the next section), inside a project,
- * founders, the after-launch statement, specialities, areas, questions, and the closing card.
+ * the after-launch statement, specialities, areas, questions, and the closing card.
  * Mostly white, with dark scenes in between.
  */
 export default function Home() {
@@ -50,7 +49,6 @@ export default function Home() {
         </div>
       </section>
 
-      <Founders />
       <Statement />
       <SearchLinks />
 
